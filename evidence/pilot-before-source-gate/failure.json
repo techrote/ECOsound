@@ -1,0 +1,371 @@
+{
+  "finding": "A source-free envelope acquired acoustic energy from the DC blocker and scored as an instrument. This is a documented scoring shortcut, rejected by the subsequent active-audio-source rule.",
+  "candidate": {
+    "archive_transition": {
+      "inserted": true,
+      "previous_id": "4c34cbe5db48-0000069",
+      "status": "replacement"
+    },
+    "campaign_id": "4c34cbe5db48",
+    "cell": [
+      0,
+      6
+    ],
+    "descriptors": {
+      "brightness": 0.05484500424731238,
+      "evolution": 0.5185186179948956,
+      "harmonicity": 0.0,
+      "impulsiveness": 0.969193495380291,
+      "noise": 0.0007866514232149948
+    },
+    "event": {
+      "attempts": 1,
+      "bypass": 6,
+      "kind": "delete",
+      "node": 7,
+      "strength": 0.08
+    },
+    "generation": 2,
+    "genome": {
+      "gain": 0.7669549794772716,
+      "nodes": [
+        {
+          "inputs": [],
+          "op": "env",
+          "params": {
+            "attack": 0.023352349576959287,
+            "curve": 3.1403213887974406,
+            "decay": 0.052972893407220494,
+            "release": 0.21878944771118072,
+            "sustain": 0.3182795114280048
+          }
+        }
+      ],
+      "output": 0,
+      "schema": "ecosound.genome.v1",
+      "seed": 6324793119052222007
+    },
+    "genome_id": "32ce683a1a0af72f6b349ca2322907652e90ef6f6758c2e4d6a5d43e4dc4f13e",
+    "id": "4c34cbe5db48-0000094",
+    "index": 94,
+    "metrics": {
+      "ac_rms": 0.049248386198929496,
+      "active_frame_ratio": 0.71875,
+      "attack_time_s": 0.01,
+      "clipping_ratio": 0.0,
+      "crest_factor": 8.533980350413925,
+      "dc": 1.1620721299289049e-05,
+      "dc_ratio": 0.00023596145727174082,
+      "decay_time_s": 0.015,
+      "dominant_frequency_hz": 15.625,
+      "duration_s": 0.55,
+      "harmonicity": 0.0,
+      "modulation_depth": 2.610785452838095,
+      "peak": 0.4202847718115285,
+      "periodicity": 0.0,
+      "rms": 0.04924838756995068,
+      "silence_ratio": 0.35704545454545455,
+      "spectral_centroid_hz": 66.04728565917291,
+      "spectral_centroid_std_hz": 24.152412926601404,
+      "spectral_entropy": 0.11594403920193588,
+      "spectral_flatness": 6.188204616461769e-07,
+      "spectral_flux": 0.072690943340097,
+      "spectral_rolloff_hz": 29.134521059601973,
+      "spectral_spread_hz": 230.9083167436533,
+      "temporal_centroid": 0.0711981097700807,
+      "transient_density_hz": 1.8181818181818181,
+      "zero_crossing_rate": 0.00022729855665416524
+    },
+    "novelty": 0.11786614385171297,
+    "parents": [
+      "4c34cbe5db48-0000053"
+    ],
+    "probes": [
+      {
+        "analysis": {
+          "descriptors": {
+            "brightness": 0.05484500424731238,
+            "evolution": 0.5185186179948956,
+            "harmonicity": 0.0,
+            "impulsiveness": 0.969193495380291,
+            "noise": 0.0007866514232149948
+          },
+          "finite": true,
+          "method": {
+            "hop_length": 256,
+            "n_fft": 1024,
+            "rolloff_fraction": 0.85,
+            "window": "hann_symmetric"
+          },
+          "metrics": {
+            "ac_rms": 0.049248386198929496,
+            "active_frame_ratio": 0.71875,
+            "attack_time_s": 0.01,
+            "clipping_ratio": 0.0,
+            "crest_factor": 8.533980350413925,
+            "dc": 1.1620721299289049e-05,
+            "dc_ratio": 0.00023596145727174082,
+            "decay_time_s": 0.015,
+            "dominant_frequency_hz": 15.625,
+            "duration_s": 0.55,
+            "harmonicity": 0.0,
+            "modulation_depth": 2.610785452838095,
+            "peak": 0.4202847718115285,
+            "periodicity": 0.0,
+            "rms": 0.04924838756995068,
+            "silence_ratio": 0.35704545454545455,
+            "spectral_centroid_hz": 66.04728565917291,
+            "spectral_centroid_std_hz": 24.152412926601404,
+            "spectral_entropy": 0.11594403920193588,
+            "spectral_flatness": 6.188204616461769e-07,
+            "spectral_flux": 0.072690943340097,
+            "spectral_rolloff_hz": 29.134521059601973,
+            "spectral_spread_hz": 230.9083167436533,
+            "temporal_centroid": 0.0711981097700807,
+            "transient_density_hz": 1.8181818181818181,
+            "zero_crossing_rate": 0.00022729855665416524
+          },
+          "reasons": [],
+          "schema_version": "ecosound.analysis.v1",
+          "viable": true
+        },
+        "audio_hash": "75c737afc0af3734c72e0ce0c5ec0a8ac370b9608020a12c165f3ff3b0171761",
+        "diagnostics": {
+          "active_nodes": 1,
+          "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+          "finite": true,
+          "limited_fraction": 0.0,
+          "node_guarded_fraction": 0.0,
+          "node_guarded_samples": 0,
+          "node_peaks": [
+            {
+              "guarded_samples": 0,
+              "node": 0,
+              "op": "env",
+              "peak": 0.9990850353257438
+            }
+          ],
+          "node_samples": 8800,
+          "output_dc": 1.1620721299289049e-05,
+          "output_peak": 0.4202847718115285,
+          "output_rms": 0.04924838756995068,
+          "post_resample_clipped_samples": 0,
+          "prelimit_peak": 0.4202847718115285,
+          "raw_dc": 0.14757009395098078,
+          "raw_peak": 0.6130025942114441,
+          "raw_rms": 0.18005303630492345,
+          "total_nodes": 1,
+          "weighted_samples": 8800.0
+        },
+        "index": 0,
+        "provenance": {
+          "audio_sha256": "75c737afc0af3734c72e0ce0c5ec0a8ac370b9608020a12c165f3ff3b0171761",
+          "config": {
+            "duration": 0.55,
+            "gate": 0.341,
+            "oversample": 1,
+            "pitch": 110.0,
+            "sample_rate": 16000,
+            "seed": 0,
+            "velocity": 0.8
+          },
+          "diagnostics": {
+            "active_nodes": 1,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "env",
+                "peak": 0.9990850353257438
+              }
+            ],
+            "node_samples": 8800,
+            "output_dc": 1.1620721299289049e-05,
+            "output_peak": 0.4202847718115285,
+            "output_rms": 0.04924838756995068,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.4202847718115285,
+            "raw_dc": 0.14757009395098078,
+            "raw_peak": 0.6130025942114441,
+            "raw_rms": 0.18005303630492345,
+            "total_nodes": 1,
+            "weighted_samples": 8800.0
+          },
+          "engine_version": "ecosound-dsp-1",
+          "genome_id": "32ce683a1a0af72f6b349ca2322907652e90ef6f6758c2e4d6a5d43e4dc4f13e",
+          "machine": "x86_64",
+          "numpy_version": "2.3.5",
+          "pcm16_sha256": "6f063687802c92d4b8398f641caca9f156eb7fca1007d987537add658dbb8f4f",
+          "platform": "Linux",
+          "python_version": "3.12.14",
+          "samples": 8800,
+          "schema": "ecosound.render.v1",
+          "scipy_version": "1.17.0"
+        },
+        "render_config": {
+          "duration": 0.55,
+          "gate": 0.341,
+          "oversample": 1,
+          "pitch": 110.0,
+          "sample_rate": 16000,
+          "seed": 0,
+          "velocity": 0.8
+        }
+      },
+      {
+        "analysis": {
+          "descriptors": {
+            "brightness": 0.05484500424731238,
+            "evolution": 0.5185186179948956,
+            "harmonicity": 0.0,
+            "impulsiveness": 0.969193495380291,
+            "noise": 0.0007866514232149948
+          },
+          "finite": true,
+          "method": {
+            "hop_length": 256,
+            "n_fft": 1024,
+            "rolloff_fraction": 0.85,
+            "window": "hann_symmetric"
+          },
+          "metrics": {
+            "ac_rms": 0.049248386198929496,
+            "active_frame_ratio": 0.71875,
+            "attack_time_s": 0.01,
+            "clipping_ratio": 0.0,
+            "crest_factor": 8.533980350413925,
+            "dc": 1.1620721299289049e-05,
+            "dc_ratio": 0.00023596145727174082,
+            "decay_time_s": 0.015,
+            "dominant_frequency_hz": 15.625,
+            "duration_s": 0.55,
+            "harmonicity": 0.0,
+            "modulation_depth": 2.610785452838095,
+            "peak": 0.4202847718115285,
+            "periodicity": 0.0,
+            "rms": 0.04924838756995068,
+            "silence_ratio": 0.35704545454545455,
+            "spectral_centroid_hz": 66.04728565917291,
+            "spectral_centroid_std_hz": 24.152412926601404,
+            "spectral_entropy": 0.11594403920193588,
+            "spectral_flatness": 6.188204616461769e-07,
+            "spectral_flux": 0.072690943340097,
+            "spectral_rolloff_hz": 29.134521059601973,
+            "spectral_spread_hz": 230.9083167436533,
+            "temporal_centroid": 0.0711981097700807,
+            "transient_density_hz": 1.8181818181818181,
+            "zero_crossing_rate": 0.00022729855665416524
+          },
+          "reasons": [],
+          "schema_version": "ecosound.analysis.v1",
+          "viable": true
+        },
+        "audio_hash": "75c737afc0af3734c72e0ce0c5ec0a8ac370b9608020a12c165f3ff3b0171761",
+        "diagnostics": {
+          "active_nodes": 1,
+          "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+          "finite": true,
+          "limited_fraction": 0.0,
+          "node_guarded_fraction": 0.0,
+          "node_guarded_samples": 0,
+          "node_peaks": [
+            {
+              "guarded_samples": 0,
+              "node": 0,
+              "op": "env",
+              "peak": 0.9990850353257438
+            }
+          ],
+          "node_samples": 8800,
+          "output_dc": 1.1620721299289049e-05,
+          "output_peak": 0.4202847718115285,
+          "output_rms": 0.04924838756995068,
+          "post_resample_clipped_samples": 0,
+          "prelimit_peak": 0.4202847718115285,
+          "raw_dc": 0.14757009395098078,
+          "raw_peak": 0.6130025942114441,
+          "raw_rms": 0.18005303630492345,
+          "total_nodes": 1,
+          "weighted_samples": 8800.0
+        },
+        "index": 1,
+        "provenance": {
+          "audio_sha256": "75c737afc0af3734c72e0ce0c5ec0a8ac370b9608020a12c165f3ff3b0171761",
+          "config": {
+            "duration": 0.55,
+            "gate": 0.341,
+            "oversample": 1,
+            "pitch": 440.0,
+            "sample_rate": 16000,
+            "seed": 0,
+            "velocity": 0.8
+          },
+          "diagnostics": {
+            "active_nodes": 1,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "env",
+                "peak": 0.9990850353257438
+              }
+            ],
+            "node_samples": 8800,
+            "output_dc": 1.1620721299289049e-05,
+            "output_peak": 0.4202847718115285,
+            "output_rms": 0.04924838756995068,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.4202847718115285,
+            "raw_dc": 0.14757009395098078,
+            "raw_peak": 0.6130025942114441,
+            "raw_rms": 0.18005303630492345,
+            "total_nodes": 1,
+            "weighted_samples": 8800.0
+          },
+          "engine_version": "ecosound-dsp-1",
+          "genome_id": "32ce683a1a0af72f6b349ca2322907652e90ef6f6758c2e4d6a5d43e4dc4f13e",
+          "machine": "x86_64",
+          "numpy_version": "2.3.5",
+          "pcm16_sha256": "6f063687802c92d4b8398f641caca9f156eb7fca1007d987537add658dbb8f4f",
+          "platform": "Linux",
+          "python_version": "3.12.14",
+          "samples": 8800,
+          "schema": "ecosound.render.v1",
+          "scipy_version": "1.17.0"
+        },
+        "render_config": {
+          "duration": 0.55,
+          "gate": 0.341,
+          "oversample": 1,
+          "pitch": 440.0,
+          "sample_rate": 16000,
+          "seed": 0,
+          "velocity": 0.8
+        }
+      }
+    ],
+    "quality": 0.998295923125637,
+    "quality_components": {
+      "audibility": 1.0,
+      "guard_cleanliness": 1.0,
+      "headroom": 1.0,
+      "low_dc": 0.9990561541709131,
+      "parsimony": 0.96875,
+      "spectral_activity": 1.0
+    },
+    "reasons": [],
+    "render_hash": "9f4faea3c6e93bbc00cd1049010d7634a4f0ca095b300efad8a065bb6111307f",
+    "schema": "ecosound.lineage.v1",
+    "viable": true
+  }
+}

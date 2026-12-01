@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecosound-lab"
+version = "0.1.0"
+description = "Evolutionary synthesis and quality-diversity acoustic discovery laboratory"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+ecosound = "ecosound.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ecosound*"]
+
+[tool.setuptools.package-data]
+ecosound = ["web/*.html", "web/*.css", "web/*.js"]

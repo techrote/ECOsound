@@ -1,0 +1,150 @@
+{
+  "best_quality": 0.998295923125637,
+  "campaign_id": "4c34cbe5db48",
+  "config": {
+    "axes": [
+      "brightness",
+      "evolution"
+    ],
+    "batch_size": 8,
+    "bins": [
+      12,
+      12
+    ],
+    "checkpoint_every": 64,
+    "crossover_rate": 0.12,
+    "duration": 0.55,
+    "evaluations": 128,
+    "gate_ratio": 0.62,
+    "initial_population": 32,
+    "mode": "topology",
+    "name": "pilot-001",
+    "novelty_history_limit": 1024,
+    "novelty_k": 10,
+    "probe_pitches": [
+      110.0,
+      440.0
+    ],
+    "probe_velocities": [
+      0.8,
+      0.8
+    ],
+    "random_injection": 0.15,
+    "sample_rate": 16000,
+    "seed": 20261201,
+    "target": "any",
+    "workers": 1
+  },
+  "counters": {
+    "add": 10,
+    "delete": 3,
+    "dominated": 42,
+    "duplicate": 7,
+    "new_cell": 55,
+    "output": 4,
+    "parameter": 36,
+    "random_founder": 51,
+    "rejected": 2,
+    "replace": 7,
+    "replacement": 29,
+    "rewire": 5,
+    "subgraph_crossover": 5,
+    "viable": 126
+  },
+  "coverage": 0.3819444444444444,
+  "descriptor_ranges": {
+    "brightness": [
+      0.0,
+      0.9383641519520646
+    ],
+    "evolution": [
+      0.030923906232253908,
+      1.0
+    ],
+    "harmonicity": [
+      0.0,
+      0.999969648736986
+    ],
+    "impulsiveness": [
+      0.0029912663843709164,
+      0.9812432523380048
+    ],
+    "noise": [
+      0.0002432099611258958,
+      0.7468893678085574
+    ]
+  },
+  "elapsed_seconds": 1.336262116999933,
+  "evaluated": 128,
+  "evaluations_per_second": 95.78958976055925,
+  "max_generation": 3,
+  "name": "pilot-001",
+  "occupied_cells": 55,
+  "operator_counts": {
+    "add": 17,
+    "allpass": 13,
+    "bandpass": 15,
+    "chaos": 19,
+    "comb": 16,
+    "decay": 23,
+    "delay": 14,
+    "drive": 17,
+    "env": 36,
+    "fm": 18,
+    "fold": 21,
+    "highpass": 15,
+    "hold": 12,
+    "impulse": 18,
+    "lfo": 8,
+    "lowpass": 15,
+    "mix": 23,
+    "mul": 53,
+    "noise": 12,
+    "pm": 18,
+    "pulse": 24,
+    "quantize": 29,
+    "rectify": 21,
+    "resonator": 16,
+    "saw": 23,
+    "scale": 22,
+    "sine": 19,
+    "slew": 12,
+    "triangle": 12
+  },
+  "provenance": {
+    "environment": {
+      "byteorder": "little",
+      "ecosound": "0.1.0",
+      "engine": "ecosound-dsp-1",
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "python": "3.12.14",
+      "scipy": "1.17.0",
+      "system": "Linux"
+    },
+    "source": {
+      "engine_version": "ecosound-dsp-1",
+      "files": {
+        "analysis.py": "a6b5910dc4b838b01242e563e9f7eae06255c1ec1cd4c44eeefd58dbde00d976",
+        "dsp.py": "8b8bf1da92dcf29bd84fee755d0359e1ede6fdafc8d1f29f4a2e87ca9a9d6d4a",
+        "evolution.py": "04322d9a7b1ea28951d138ee9d764dfca014de11005a0af1972a51926e0725ef",
+        "genome.py": "99d7f6a18275389bdb0ee4d04ab92085e3d012ab6f953db94c9d340ce288d9a2"
+      },
+      "schema": "ecosound.source.v1",
+      "sha256": "70cdbcdadb8f35ec5f8d42844794c31d3fd67230f915958905f49f57b877603a"
+    }
+  },
+  "qd_score": 52.52698228547249,
+  "rejections": {
+    "probe_0:no_ac_energy": 2,
+    "probe_0:silent": 2,
+    "probe_1:no_ac_energy": 1,
+    "probe_1:silent": 1
+  },
+  "schema": "ecosound.campaign.v1",
+  "search_version": "ecosound-search-1",
+  "state_signature": "7d2863756868e5287135c22b218cf08eeeeae836df4bc96fd9041d962971bc05",
+  "total_cells": 144,
+  "unique_genomes": 55,
+  "unique_operator_multisets": 51
+}

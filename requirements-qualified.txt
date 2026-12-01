@@ -1,0 +1,4 @@
+# Reproduction environment qualified by GENESIS-001.
+# Both releases provide CPython 3.11 and 3.12 wheels on Windows and Linux.
+numpy==2.3.5
+scipy==1.17.0
