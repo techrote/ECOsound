@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import gzip
 import json
 import os
 import platform
@@ -19,10 +20,52 @@ from . import ENGINE_VERSION, __version__
 
 def read_json(path: str | Path, max_bytes: int = 64_000_000) -> Any:
     path = Path(path)
+    if not path.exists() and path.with_name(path.name + ".gz").exists():
+        path = path.with_name(path.name + ".gz")
     if path.stat().st_size > max_bytes:
         raise ValueError(f"JSON exceeds the {max_bytes}-byte input budget: {path}")
-    with path.open(encoding="utf-8") as handle:
-        return json.load(handle, parse_constant=lambda s: (_ for _ in ()).throw(ValueError(f"Nonfinite JSON number: {s}")))
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as handle:
+        payload = handle.read(max_bytes + 1)
+    if len(payload) > max_bytes:
+        raise ValueError(f"Expanded JSON exceeds its input budget: {path}")
+    return json.loads(payload, parse_constant=lambda s: (_ for _ in ()).throw(ValueError(f"Nonfinite JSON number: {s}")))
+
+
+def compress_record(path: str | Path) -> None:
+    """Losslessly compress a complete record, verifying before removing the source."""
+    import shutil
+    path = Path(path)
+    destination = path.with_name(path.name + ".gz")
+    temporary = destination.with_name(destination.name + ".tmp")
+    original = file_hash(path)
+    with path.open("rb") as source, temporary.open("wb") as output:
+        with gzip.GzipFile(fileobj=output, mode="wb", filename="", mtime=0, compresslevel=6) as compressed:
+            shutil.copyfileobj(source, compressed)
+    digest = hashlib.sha256()
+    with gzip.open(temporary, "rb") as restored:
+        for block in iter(lambda: restored.read(1 << 20), b""):
+            digest.update(block)
+    if digest.hexdigest() != original:
+        raise ValueError(f"Compressed record did not verify: {path}")
+    os.replace(temporary, destination)
+    path.unlink()
+
+
+def expand_record(path: str | Path) -> None:
+    import shutil
+    path = Path(path)
+    compressed = path.with_name(path.name + ".gz")
+    if path.exists() or not compressed.exists():
+        return
+    temporary = path.with_name(path.name + ".expanding")
+    try:
+        with gzip.open(compressed, "rb") as source, temporary.open("wb") as output:
+            shutil.copyfileobj(source, output)
+        os.replace(temporary, path)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
 
 
 def write_json(path: str | Path, value: Any) -> None:

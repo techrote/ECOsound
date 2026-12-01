@@ -12,7 +12,7 @@ import time
 from typing import Any
 
 from . import __version__
-from .storage import environment_info, load_genome, read_json, source_manifest, write_json
+from .storage import environment_info, expand_record, load_genome, read_json, source_manifest, write_json
 
 
 def _print(value: Any) -> None:
@@ -79,15 +79,15 @@ def build_parser() -> argparse.ArgumentParser:
     command = commands.add_parser("campaign", help="run or resume deterministic quality-diversity search")
     command.add_argument("--output", type=Path, required=True)
     command.add_argument("--name", default=None)
-    command.add_argument("--seed", type=int, default=1)
-    command.add_argument("--evaluations", type=int, default=512, help="total budget, including a resumed prefix")
-    command.add_argument("--mode", choices=("topology", "parameter", "novelty", "random", "map_elites"), default="topology")
-    command.add_argument("--target", choices=("any", "percussion", "sustained", "texture"), default="any")
-    command.add_argument("--workers", type=int, default=1)
-    command.add_argument("--bins", type=int, nargs=2, default=(12, 12))
-    command.add_argument("--axes", nargs=2, default=("brightness", "evolution"))
-    command.add_argument("--sample-rate", type=int, default=16000)
-    command.add_argument("--duration", type=float, default=0.55)
+    command.add_argument("--seed", type=int)
+    command.add_argument("--evaluations", type=int, help="total budget, including a resumed prefix; new campaigns default to 512")
+    command.add_argument("--mode", choices=("topology", "parameter", "novelty", "random", "map_elites"))
+    command.add_argument("--target", choices=("any", "percussion", "sustained", "texture"))
+    command.add_argument("--workers", type=int)
+    command.add_argument("--bins", type=int, nargs=2)
+    command.add_argument("--axes", nargs=2)
+    command.add_argument("--sample-rate", type=int)
+    command.add_argument("--duration", type=float)
     command.add_argument("--resume", action="store_true")
 
     command = commands.add_parser("curate", help="select, qualify and export a diverse owner audition archive")
@@ -188,10 +188,15 @@ def execute(args: argparse.Namespace) -> Any:
         return {"a": reports[0], "b": reports[1], "descriptor_delta_b_minus_a": deltas}
     if args.command == "campaign":
         from .evolution import CampaignConfig, run_campaign
-        config = CampaignConfig(name=args.name or args.output.name, seed=args.seed, evaluations=args.evaluations,
-                                mode=args.mode, target=args.target, workers=args.workers,
-                                bins=tuple(args.bins), axes=tuple(args.axes), sample_rate=args.sample_rate,
-                                duration=args.duration)
+        settings = read_json(args.output / "checkpoint.json")["config"] if args.resume else {"name": args.output.name, "evaluations": 512}
+        for name in ("name", "seed", "evaluations", "mode", "target", "workers", "bins", "axes", "sample_rate", "duration"):
+            value = getattr(args, name)
+            if value is not None:
+                settings[name] = value
+        config = CampaignConfig.from_dict(settings)
+        if args.resume:
+            for filename in ("checkpoint.json", "lineage.jsonl", "archive.json"):
+                expand_record(args.output / filename)
         run_campaign(config, args.output, resume=args.resume)
         return read_json(args.output / "summary.json")
     if args.command == "curate":

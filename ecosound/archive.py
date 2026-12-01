@@ -4,10 +4,12 @@ from collections import Counter
 from copy import deepcopy
 from dataclasses import asdict
 import hashlib
+import gzip
 import html
 import json
 from pathlib import Path
 import shutil
+import wave
 from typing import Any
 import numpy as np
 from .analysis import DESCRIPTOR_NAMES, analyze, compact_visuals
@@ -26,7 +28,11 @@ def _campaign(path: Path) -> tuple[dict, list[dict], dict[str, dict]]:
     archive = state["archive"]
     rows = list(archive.values()) if isinstance(archive, dict) else archive
     ancestors = {}
-    with (path / "lineage.jsonl").open(encoding="utf-8") as handle:
+    lineage_path = path / "lineage.jsonl"
+    if not lineage_path.exists():
+        lineage_path = path / "lineage.jsonl.gz"
+    opener = gzip.open if lineage_path.suffix == ".gz" else open
+    with opener(lineage_path, "rt", encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
                 record = json.loads(line)
@@ -205,10 +211,18 @@ def curate(campaign_paths: list[Path], destination: Path, count: int = 48,
     if (destination / "index.json").exists():
         raise ValueError("archive already exists; choose a new output directory to preserve this population")
     summaries, candidates, all_ancestors = [], {}, {}
+    sources = set()
     for path in campaign_paths:
         summary, rows, ancestors = _campaign(Path(path))
+        sources.add(summary.get("provenance", {}).get("source", {}).get("sha256"))
+        if len(sources) > 1:
+            raise ValueError("Campaigns use different scientific source versions; curate each source generation separately")
         summaries.append(summary)
-        all_ancestors.update(ancestors)
+        for candidate_id, ancestor in ancestors.items():
+            previous = all_ancestors.get(candidate_id)
+            if previous is not None and (previous.get("genome_id") != ancestor.get("genome_id") or previous.get("genome") != ancestor.get("genome")):
+                raise ValueError(f"Campaigns reuse candidate ID {candidate_id} for different genomes")
+            all_ancestors[candidate_id] = ancestor
         for row in rows:
             active = active_node_indices(row["genome"])
             active_ops = {row["genome"]["nodes"][i]["op"] for i in active}
@@ -317,19 +331,25 @@ def verify_archive(directory: Path, rerender: int = 8, tolerant: bool = False) -
             errors.append(f"{row.get('id')}: {exc}")
             continue
         if len(reproduced) < rerender:
-            preview = full["provenance"]["preview"]
-            result = render(row["genome"], RenderConfig(**preview["config"]))
-            exact = result.audio_hash == preview["float64_sha256"]
-            original, _ = read_wav(directory / "audio" / f"{row['id']}.wav")
-            current = pcm16(result.samples).astype(float) / 32767.0
-            peak_error = float(np.max(np.abs(current - original))) if current.shape == original.shape else float("inf")
-            rms_error = float(np.sqrt(np.mean((current - original) ** 2))) if current.shape == original.shape else float("inf")
-            equivalent = peak_error <= 2.0 / 32767.0 and rms_error <= 0.25 / 32767.0
-            passed = exact or (tolerant and equivalent)
-            reproduced.append({"id": row["id"], "exact_float64": exact, "pcm_peak_error": peak_error,
-                               "pcm_rms_error": rms_error, "passed": passed})
-            if not passed:
-                errors.append(f"{row['id']}: deterministic rerender differs from stored provenance")
+            try:
+                preview = full["provenance"]["preview"]
+                result = render(row["genome"], RenderConfig(**preview["config"]))
+                exact = result.audio_hash == preview["float64_sha256"]
+                original, original_rate = read_wav(directory / "audio" / f"{row['id']}.wav")
+                current = pcm16(result.samples).astype(float) / 32767.0
+                if current.shape != original.shape or original_rate != result.sample_rate:
+                    raise ValueError("stored WAV shape or sample rate differs from provenance")
+                peak_error = float(np.max(np.abs(current - original)))
+                rms_error = float(np.sqrt(np.mean((current - original) ** 2)))
+                equivalent = peak_error <= 2.0 / 32767.0 and rms_error <= 0.25 / 32767.0
+                passed = exact or (tolerant and equivalent)
+                reproduced.append({"id": row["id"], "exact_float64": exact, "pcm_peak_error": peak_error,
+                                   "pcm_rms_error": rms_error, "passed": passed})
+                if not passed:
+                    errors.append(f"{row['id']}: deterministic rerender differs from stored provenance")
+            except (ValueError, OSError, KeyError, TypeError, wave.Error, EOFError) as exc:
+                errors.append(f"{row['id']}: rerender verification failed: {exc}")
+                reproduced.append({"id": row["id"], "passed": False, "error": str(exc)})
     return {"schema": "ecosound.verification.v1", "passed": not errors,
             "files_checked": len(manifest["sha256"]), "genomes_validated": validated,
             "rerenders": reproduced, "errors": errors, "tolerant": tolerant,
