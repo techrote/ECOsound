@@ -466,17 +466,27 @@ def _worker_evaluate(task):
     genome, config = task
     return evaluate_genome(genome, CampaignConfig.from_dict(config)).to_dict()
 
-def _select_parent(state, rng):
+def _parent_selection(state):
+    """Compute one immutable parent distribution for an entire proposal batch."""
     elites = [state.archive[k] for k in sorted(state.archive)]
     if state.config.mode != 'novelty' or len(elites) < 3:
-        return rng.choice(elites)
+        return elites, None
     vectors = [descriptor_vector(e['descriptors']).tolist() for e in elites]
-    weights = [0.02 + novelty_score(v, vectors[:i] + vectors[i + 1:], state.config.novelty_k) for i, v in enumerate(vectors)]
+    weights = [0.02 + novelty_score(v, vectors[:i] + vectors[i + 1:], state.config.novelty_k)
+               for i, v in enumerate(vectors)]
+    return elites, weights
+
+
+def _select_parent(state, rng, selection=None):
+    elites, weights = _parent_selection(state) if selection is None else selection
+    if weights is None:
+        return rng.choice(elites)
     return rng.choices(elites, weights=weights, k=1)[0]
 
 def _propose_batch(state, rng):
     result = []
     c = state.config
+    selection = _parent_selection(state)
     for offset in range(c.batch_size):
         index = state.evaluated + offset
         parents = []
@@ -485,7 +495,7 @@ def _propose_batch(state, rng):
             genome = random_genome(rng)
             event = {'kind': 'random_founder'}
         else:
-            parent = _select_parent(state, rng)
+            parent = _select_parent(state, rng, selection)
             parents = [parent['id']]
             generation = parent['generation'] + 1
             if c.mode != 'parameter' and len(state.archive) > 1 and (rng.random() < c.crossover_rate):
@@ -537,22 +547,102 @@ def load_checkpoint(output_dir, config=None):
         raise ValueError('Requested total budget is smaller than completed evaluations')
     return state
 
-def _recover_lineage(path, count):
-    """Discard lines newer than the atomic checkpoint after interruption."""
+def _recover_lineage(path, state):
+    """Verify committed ancestry and replay the archive before truncating a tail.
+
+    History is read incrementally. Only parent identity/generation and the current
+    elites stay live; recovery never needs another full copy of the JSONL file.
+    """
+    count = state.evaluated
+    if isinstance(count, bool) or not isinstance(count, int) or not 0 <= count <= state.config.evaluations:
+        raise ValueError('Checkpoint evaluation count is invalid')
+    campaign_id = state.config.campaign_id
+    g = _genome_api()
+    seen, replayed = {}, {}
+    valid_bytes, trailing = 0, False
+
+    def check_identity(row, index, pending=False):
+        if not isinstance(row, dict):
+            raise ValueError(f'Lineage row {index} is not an object')
+        expected_id = f'{campaign_id}-{index:07d}'
+        value = row.get('index')
+        if isinstance(value, bool) or not isinstance(value, int) or value != index or row.get('id') != expected_id:
+            raise ValueError(f'Lineage identity/order mismatch at evaluation {index}')
+        if row['id'] in seen:
+            raise ValueError(f'Duplicate lineage identity {row["id"]}')
+        if not pending and (row.get('schema') != LINEAGE_SCHEMA or row.get('campaign_id') != campaign_id):
+            raise ValueError(f'Lineage schema/campaign mismatch at evaluation {index}')
+        g.validate_genome(row.get('genome'))
+        gid = g.genome_id(row['genome'])
+        if not pending and row.get('genome_id') != gid:
+            raise ValueError(f'Lineage genome identity mismatch at evaluation {index}')
+        parents = row.get('parents')
+        if not isinstance(parents, list) or len(parents) > 2 or any(not isinstance(p, str) for p in parents) or len(set(parents)) != len(parents):
+            raise ValueError(f'Invalid parent list at evaluation {index}')
+        if any(parent not in seen for parent in parents):
+            raise ValueError(f'Lineage parent is missing or not earlier at evaluation {index}')
+        expected_generation = 1 + max((seen[p]['generation'] for p in parents), default=-1)
+        generation = row.get('generation')
+        if isinstance(generation, bool) or not isinstance(generation, int) or generation != expected_generation:
+            raise ValueError(f'Lineage generation mismatch at evaluation {index}')
+        event = row.get('event')
+        if not isinstance(event, dict) or not isinstance(event.get('kind'), str):
+            raise ValueError(f'Missing mutation event at evaluation {index}')
+        if (event['kind'] == 'random_founder') != (not parents):
+            raise ValueError(f'Founder/parent event mismatch at evaluation {index}')
+        return {'generation': generation, 'genome_id': gid}
+
     if not path.exists():
         if count:
             raise ValueError('Checkpoint has evaluations but lineage.jsonl is missing')
-        return
-    lines = path.read_text(encoding='utf-8').splitlines()
-    if len(lines) < count:
-        raise ValueError('Lineage is shorter than checkpoint; refusing incomplete ancestry')
-    for index, line in enumerate(lines[:count]):
-        if json.loads(line).get('index') != index:
-            raise ValueError('Lineage evaluation order differs from checkpoint')
-    if len(lines) > count:
-        temporary = path.with_name(path.name + '.recovery')
-        temporary.write_text('\n'.join(lines[:count]) + ('\n' if count else ''), encoding='utf-8')
-        os.replace(temporary, path)
+    else:
+        with path.open('rb') as handle:
+            for index in range(count):
+                raw = handle.readline()
+                if not raw:
+                    raise ValueError('Lineage is shorter than checkpoint; refusing incomplete ancestry')
+                if not raw.endswith(b'\n'):
+                    raise ValueError(f'Committed lineage row {index} is missing its newline; refusing to append')
+                try:
+                    row = json.loads(raw)
+                except (ValueError, UnicodeError) as exc:
+                    raise ValueError(f'Invalid committed lineage JSON at evaluation {index}') from exc
+                metadata = check_identity(row, index)
+                if not isinstance(row.get('viable'), bool):
+                    raise ValueError(f'Invalid viability flag at evaluation {index}')
+                quality = row.get('quality')
+                if isinstance(quality, bool) or not isinstance(quality, (int, float)) or not 0 <= quality <= 1:
+                    raise ValueError(f'Invalid lineage quality at evaluation {index}')
+                if row['viable']:
+                    descriptor_vector(row.get('descriptors', {}))
+                    stored_cell = row.get('cell')
+                    inserted, status, previous = insert_archive(replayed, row, state.config.axes, state.config.bins)
+                    if inserted and stored_cell != row['cell']:
+                        raise ValueError(f'Lineage archive cell mismatch at evaluation {index}')
+                else:
+                    if quality != 0.0:
+                        raise ValueError(f'Rejected lineage candidate has nonzero quality at evaluation {index}')
+                    inserted, status, previous = False, 'rejected', None
+                expected_transition = {'inserted': inserted, 'status': status, 'previous_id': previous}
+                if row.get('archive_transition') != expected_transition:
+                    raise ValueError(f'Lineage archive transition mismatch at evaluation {index}')
+                seen[row['id']] = metadata
+            valid_bytes = handle.tell()
+            trailing = bool(handle.read(1))
+    if _json(replayed) != _json(state.archive):
+        raise ValueError('Checkpoint archive differs from replayed committed lineage')
+    if not isinstance(state.pending, list) or len(state.pending) > state.config.batch_size:
+        raise ValueError('Checkpoint pending batch exceeds its configured budget')
+    if state.pending and (count + len(state.pending)) % state.config.batch_size:
+        raise ValueError('Checkpoint pending batch is not a complete proposal suffix')
+    for offset, proposal in enumerate(state.pending):
+        check_identity(proposal, count + offset, pending=True)
+    if trailing:
+        # The committed prefix was verified in full; only its newer suffix goes.
+        with path.open('r+b') as handle:
+            handle.truncate(valid_bytes)
+            handle.flush()
+            os.fsync(handle.fileno())
 
 def run_campaign(config, output_dir, resume=False, evaluator=None, progress_callback=None, should_stop=None):
     """Run bounded evolution; ordered batches make worker count irrelevant.
@@ -569,7 +659,7 @@ def run_campaign(config, output_dir, resume=False, evaluator=None, progress_call
     output_dir.mkdir(parents=True, exist_ok=True)
     if resume:
         state = load_checkpoint(output_dir, config)
-        _recover_lineage(output_dir / 'lineage.jsonl', state.evaluated)
+        _recover_lineage(output_dir / 'lineage.jsonl', state)
     else:
         if (output_dir / 'checkpoint.json').exists() or (output_dir / 'lineage.jsonl').exists():
             raise FileExistsError('Campaign output exists; choose a new directory or resume')

@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 from scipy.signal import find_peaks
 
-ANALYSIS_VERSION = "ecosound.analysis.v1"
+ANALYSIS_VERSION = "ecosound.analysis.v2"
 MAX_ANALYSIS_SAMPLES = 8_000_000
 DESCRIPTOR_NAMES = ("brightness", "noise", "evolution", "impulsiveness", "harmonicity")
 METRIC_NAMES = (
@@ -48,11 +48,20 @@ def _input(samples: np.ndarray, sample_rate: int) -> np.ndarray:
 def _spectral_frames(x: np.ndarray, sample_rate: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, int, int]:
     n_fft = min(4096, max(256, 2 ** int(math.ceil(math.log2(sample_rate * 0.0464)))))
     hop = n_fft // 4
-    needed = n_fft if x.size <= n_fft else n_fft + int(math.ceil((x.size - n_fft) / hop)) * hop
-    padded = np.pad(x, (0, needed - x.size))
-    frames = np.lib.stride_tricks.sliding_window_view(padded, n_fft)[::hop]
-    frame_rms = np.sqrt(np.mean(frames * frames, axis=1))
-    magnitude = np.abs(np.fft.rfft(frames * np.hanning(n_fft), axis=1))
+    # Center the first window at sample zero. A left-aligned Hann would erase
+    # an excitation at sample zero because its first coefficient is exactly
+    # zero, falsely making an impulse appear dark and tonal. Every frame centre
+    # is an original sample position; no extra frame centres follow the render.
+    padded = np.pad(x, (n_fft // 2, n_fft // 2))
+    frame_count = 1 + (x.size - 1) // hop
+    frames = np.lib.stride_tricks.sliding_window_view(padded, n_fft)[::hop][:frame_count]
+    window = np.hanning(n_fft)
+    windowed = frames * window
+    # Weight the spectrum by the energy that actually reaches its FFT. Using
+    # unwindowed energy would give an impulse at a Hann zero full voting weight
+    # even though only the tiny DC-removal residual reaches that frame's FFT.
+    frame_rms = np.sqrt(np.sum(windowed * windowed, axis=1) / np.sum(window * window))
+    magnitude = np.abs(np.fft.rfft(windowed, axis=1))
     magnitude[:, 0] = 0.0  # DC is measured separately, never rewarded as timbre.
     frequencies = np.fft.rfftfreq(n_fft, 1.0 / sample_rate)
     return magnitude, frequencies, frame_rms, n_fft, hop
@@ -240,7 +249,7 @@ def analyze(samples: np.ndarray, sample_rate: int) -> dict[str, Any]:
         "finite": True,
         "viable": not reasons,
         "reasons": reasons,
-        "method": {"n_fft": n_fft, "hop_length": hop, "window": "hann_symmetric", "rolloff_fraction": 0.85},
+        "method": {"n_fft": n_fft, "hop_length": hop, "window": "hann_symmetric", "center": True, "padding": "zeros", "rolloff_fraction": 0.85},
     }
 
 
@@ -295,5 +304,5 @@ def compact_visuals(samples: np.ndarray, sample_rate: int, points: int = 256) ->
     return {
         "waveform": waveform, "spectrum": spectrum, "envelope": envelope,
         "duration_s": round(len(x) / sample_rate, 6), "sample_rate": int(sample_rate),
-        "spectrogram": {"db": spectrogram, "frequencies_hz": spec_frequencies, "times_s": np.round((time_indices * hop + n_fft / 2) / sample_rate, 4).tolist()},
+        "spectrogram": {"db": spectrogram, "frequencies_hz": spec_frequencies, "times_s": np.round(time_indices * hop / sample_rate, 4).tolist()},
     }

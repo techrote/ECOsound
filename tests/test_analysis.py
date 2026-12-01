@@ -17,7 +17,9 @@ class AnalysisTests(unittest.TestCase):
         return amplitude * np.sin(2 * np.pi * frequency * self.t)
 
     def test_sine_known_level_frequency_and_periodicity(self):
-        result = analyze(self.sine(), self.sr)
+        # Four seconds keeps the finite note's real start/end transients small
+        # relative to its steady state, while retaining the strict 5-Hz bound.
+        result = analyze(np.tile(self.sine(), 4), self.sr)
         m = result["metrics"]
         self.assertTrue(result["viable"])
         self.assertAlmostEqual(m["rms"], 0.5 / np.sqrt(2), places=5)
@@ -26,7 +28,10 @@ class AnalysisTests(unittest.TestCase):
         self.assertAlmostEqual(m["zero_crossing_rate"], 2 * 500 / self.sr, delta=0.001)
         self.assertGreater(m["periodicity"], 0.98)
         self.assertLess(m["spectral_flatness"], 0.0001)
-        self.assertLess(m["spectral_flux"], 0.01)
+        # Centred windows include the finite note's start/end transitions.
+        # Its spectral motion should still be far below stochastic noise.
+        noise = np.random.default_rng(19).uniform(-0.5, 0.5, self.sr * 4)
+        self.assertLess(m["spectral_flux"], analyze(noise, self.sr)["metrics"]["spectral_flux"] / 10)
         self.assertAlmostEqual(m["temporal_centroid"], 0.5, delta=0.002)
 
     def test_brightness_monotonically_tracks_sine_frequency(self):
@@ -77,6 +82,23 @@ class AnalysisTests(unittest.TestCase):
                 self.assertIn(reason, result["reasons"])
                 json.dumps(result, allow_nan=False)
 
+    def test_impulse_spectral_identity_survives_render_boundaries(self):
+        # An impulse has equal-magnitude frequency bins. Neither the leading
+        # Hann zero nor trailing padding may disguise it as a low-frequency tone.
+        results = []
+        for position in (0, 1, 4000, 7999):
+            x = np.zeros(8000)
+            x[position] = 0.5
+            result = analyze(x, self.sr)
+            self.assertTrue(result["viable"])
+            self.assertEqual(result["schema_version"], "ecosound.analysis.v2")
+            self.assertTrue(result["method"]["center"])
+            self.assertAlmostEqual(result["metrics"]["spectral_centroid_hz"], self.sr / 4, delta=30)
+            self.assertGreater(result["metrics"]["spectral_flatness"], 0.98)
+            results.append(result)
+        centroids = [r["metrics"]["spectral_centroid_hz"] for r in results]
+        self.assertLess(max(centroids) - min(centroids), 30)
+
     def test_short_signal_is_well_formed_and_bounded(self):
         for n in (1, 5, 31, 256):
             result = analyze(np.linspace(-0.5, 0.5, n), self.sr)
@@ -110,6 +132,13 @@ class AnalysisTests(unittest.TestCase):
         visuals = compact_visuals(np.zeros(1000), self.sr)
         self.assertTrue(all(db == -90.0 for _, db in visuals["spectrum"]))
         self.assertTrue(all(db == -80.0 for row in visuals["spectrogram"]["db"] for db in row))
+
+    def test_centered_spectrogram_times_begin_at_zero_and_stay_in_render(self):
+        visuals = compact_visuals(self.sine(), self.sr)
+        times = visuals["spectrogram"]["times_s"]
+        self.assertEqual(times[0], 0.0)
+        self.assertLess(times[-1], 1.0)
+        self.assertTrue(all(b > a for a, b in zip(times[:-1], times[1:])))
 
 
 if __name__ == "__main__":

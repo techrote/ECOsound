@@ -1,0 +1,27 @@
+{
+  "command": "python -m unittest discover -s tests -v",
+  "environment": {
+    "byteorder": "little",
+    "ecosound": "0.1.0",
+    "engine": "ecosound-dsp-1",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scipy": "1.17.0",
+    "system": "Linux"
+  },
+  "schema": "ecosound.core-qualification.v1",
+  "source": {
+    "engine_version": "ecosound-dsp-1",
+    "files": {
+      "analysis.py": "84ff49f8868aeb0c13217e6d500436206aea1c4f110cbd194e9577fbfef96e52",
+      "dsp.py": "98269ec7c7c3595170959cf7888333243aeb5ea0220a8a82f4792afdc0a3aac8",
+      "evolution.py": "a66fe21d5f74ec3f44ad16672d1d639171be823210c82532d50eb7c0b9265138",
+      "genome.py": "99d7f6a18275389bdb0ee4d04ab92085e3d012ab6f953db94c9d340ce288d9a2"
+    },
+    "schema": "ecosound.source.v1",
+    "sha256": "4ba9d9e94e3fe83a6f059c8ac1149b7eea26e0e0cc740fe38eb261f4c8b53194"
+  },
+  "test_log": "tests.txt",
+  "tests_passed": 82
+}
