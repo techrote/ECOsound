@@ -1,0 +1,51 @@
+{
+  "gain": 0.55,
+  "nodes": [
+    {
+      "inputs": [],
+      "op": "saw",
+      "params": {
+        "detune": 0.0,
+        "fm": 0.0,
+        "phase": 0.0,
+        "ratio": 1.0
+      }
+    },
+    {
+      "inputs": [
+        0
+      ],
+      "op": "lowpass",
+      "params": {
+        "cutoff": 1600.0,
+        "keytrack": 0.0,
+        "q": 0.7071067811865476
+      }
+    },
+    {
+      "inputs": [],
+      "op": "env",
+      "params": {
+        "attack": 0.01,
+        "curve": 1.0,
+        "decay": 0.16,
+        "release": 0.2,
+        "sustain": 0.6
+      }
+    },
+    {
+      "inputs": [
+        1,
+        2
+      ],
+      "op": "mul",
+      "params": {
+        "bias": 0.0,
+        "depth": 1.0
+      }
+    }
+  ],
+  "output": 3,
+  "schema": "ecosound.genome.v1",
+  "seed": 23
+}

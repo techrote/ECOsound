@@ -1,0 +1,7999 @@
+{
+  "audio_url": "/archive/audio/eco-ba2fd102664a.wav",
+  "audition_analysis": {
+    "descriptors": {
+      "brightness": 0.3631470109886553,
+      "evolution": 0.6285118706768862,
+      "harmonicity": 0.4652152418217113,
+      "impulsiveness": 0.9954681495195072,
+      "noise": 0.0030873650732027046
+    },
+    "finite": true,
+    "method": {
+      "hop_length": 512,
+      "n_fft": 2048,
+      "rolloff_fraction": 0.85,
+      "window": "hann_symmetric"
+    },
+    "metrics": {
+      "ac_rms": 0.014027929182394329,
+      "active_frame_ratio": 0.03431372549019608,
+      "attack_time_s": 0.004988662131519274,
+      "clipping_ratio": 0.0,
+      "crest_factor": 27.963384628882498,
+      "dc": 3.401855094537171e-05,
+      "dc_ratio": 0.002425051514980483,
+      "decay_time_s": 0.014965986394557823,
+      "dominant_frequency_hz": 129.19921875,
+      "duration_s": 2.4,
+      "harmonicity": 0.4652152418217113,
+      "modulation_depth": 11.746884835485323,
+      "peak": 0.39226953271972836,
+      "periodicity": 0.4652152418217113,
+      "rms": 0.014027970430824226,
+      "silence_ratio": 0.9653722600151171,
+      "spectral_centroid_hz": 456.3415086648307,
+      "spectral_centroid_std_hz": 66.38836326939594,
+      "spectral_entropy": 0.2485718211945565,
+      "spectral_flatness": 9.531823095231942e-06,
+      "spectral_flux": 0.1497079790362352,
+      "spectral_rolloff_hz": 149.86772411755805,
+      "spectral_spread_hz": 1883.468901721431,
+      "temporal_centroid": 0.002678983647711057,
+      "transient_density_hz": 0.4166666666666667,
+      "zero_crossing_rate": 5.668987802227912e-05
+    },
+    "reasons": [],
+    "schema_version": "ecosound.analysis.v1",
+    "viable": true
+  },
+  "campaign": "pilot-001",
+  "campaign_id": "4c34cbe5db48",
+  "candidate_id": "4c34cbe5db48-0000047",
+  "descriptors": {
+    "brightness": 0.3274623603725607,
+    "evolution": 0.5049663299651025,
+    "harmonicity": 0.36318661659666696,
+    "impulsiveness": 0.9806732362825901,
+    "noise": 0.005754411892902982
+  },
+  "event": {
+    "after": 0,
+    "attempts": 1,
+    "before": 2,
+    "kind": "rewire",
+    "node": 4,
+    "port": 0,
+    "strength": 0.35
+  },
+  "generation": 1,
+  "genome": {
+    "gain": 0.6321322082541357,
+    "nodes": [
+      {
+        "inputs": [],
+        "op": "triangle",
+        "params": {
+          "detune": 4.205017031760068,
+          "fm": 2.2061741128210546,
+          "phase": 0.152799158785414,
+          "ratio": 0.36054301908445713
+        }
+      },
+      {
+        "inputs": [
+          0
+        ],
+        "op": "pm",
+        "params": {
+          "index": 0.0,
+          "phase": 0.07422511928851151,
+          "ratio": 1.3013057413350282
+        }
+      },
+      {
+        "inputs": [
+          1
+        ],
+        "op": "quantize",
+        "params": {
+          "levels": 12,
+          "mix": 0.8207457598285476
+        }
+      },
+      {
+        "inputs": [],
+        "op": "chaos",
+        "params": {
+          "initial": 0.7847430035644941,
+          "r": 3.956410044302599,
+          "rate": 161.59196573039995
+        }
+      },
+      {
+        "inputs": [
+          0
+        ],
+        "op": "fm",
+        "params": {
+          "index": 6.107515412481158,
+          "phase": 0.09260983789928612,
+          "ratio": 1.158401944400585
+        }
+      },
+      {
+        "inputs": [
+          4
+        ],
+        "op": "rectify",
+        "params": {
+          "amount": 0.7435724790273058
+        }
+      },
+      {
+        "inputs": [],
+        "op": "lfo",
+        "params": {
+          "phase": 0.07903647879525838,
+          "rate": 7.696553913627063
+        }
+      },
+      {
+        "inputs": [
+          5
+        ],
+        "op": "fm",
+        "params": {
+          "index": 0.0,
+          "phase": 0.9462964993722273,
+          "ratio": 0.5643680451951901
+        }
+      },
+      {
+        "inputs": [],
+        "op": "pulse",
+        "params": {
+          "detune": 37.661114062117775,
+          "fm": 1.5680567404173764,
+          "phase": 0.17657582573174635,
+          "ratio": 0.5615221000229856,
+          "width": 0.40960432660200896
+        }
+      },
+      {
+        "inputs": [
+          7
+        ],
+        "op": "allpass",
+        "params": {
+          "feedback": 0.3282932466088378,
+          "time": 0.002577009311052078
+        }
+      },
+      {
+        "inputs": [],
+        "op": "decay",
+        "params": {
+          "curve": 1.883932088807923,
+          "time": 0.028090681272208096
+        }
+      },
+      {
+        "inputs": [
+          9,
+          10
+        ],
+        "op": "mul",
+        "params": {
+          "bias": 0.0,
+          "depth": 1.0
+        }
+      }
+    ],
+    "output": 11,
+    "schema": "ecosound.genome.v1",
+    "seed": 1664323732144162544
+  },
+  "genome_hash": "ba2fd102664a091c5982e1e7a3cd0cf1370923b1c6ee8938b4af24255c66fab8",
+  "genome_id": "ba2fd102664a091c5982e1e7a3cd0cf1370923b1c6ee8938b4af24255c66fab8",
+  "genome_url": "/archive/genomes/eco-ba2fd102664a.json",
+  "graph": {
+    "active_nodes": 7,
+    "edges": [
+      {
+        "active": false,
+        "port": 0,
+        "source": 0,
+        "target": 1
+      },
+      {
+        "active": false,
+        "port": 0,
+        "source": 1,
+        "target": 2
+      },
+      {
+        "active": true,
+        "port": 0,
+        "source": 0,
+        "target": 4
+      },
+      {
+        "active": true,
+        "port": 0,
+        "source": 4,
+        "target": 5
+      },
+      {
+        "active": true,
+        "port": 0,
+        "source": 5,
+        "target": 7
+      },
+      {
+        "active": true,
+        "port": 0,
+        "source": 7,
+        "target": 9
+      },
+      {
+        "active": true,
+        "port": 0,
+        "source": 9,
+        "target": 11
+      },
+      {
+        "active": true,
+        "port": 1,
+        "source": 10,
+        "target": 11
+      }
+    ],
+    "genome_id": "ba2fd102664a091c5982e1e7a3cd0cf1370923b1c6ee8938b4af24255c66fab8",
+    "nodes": [
+      {
+        "active": true,
+        "category": "source",
+        "depth": 0,
+        "id": 0,
+        "op": "triangle",
+        "params": {
+          "detune": 4.205017031760068,
+          "fm": 2.2061741128210546,
+          "phase": 0.152799158785414,
+          "ratio": 0.36054301908445713
+        }
+      },
+      {
+        "active": false,
+        "category": "oscillator",
+        "depth": 1,
+        "id": 1,
+        "op": "pm",
+        "params": {
+          "index": 0.0,
+          "phase": 0.07422511928851151,
+          "ratio": 1.3013057413350282
+        }
+      },
+      {
+        "active": false,
+        "category": "nonlinear",
+        "depth": 2,
+        "id": 2,
+        "op": "quantize",
+        "params": {
+          "levels": 12,
+          "mix": 0.8207457598285476
+        }
+      },
+      {
+        "active": false,
+        "category": "source",
+        "depth": 0,
+        "id": 3,
+        "op": "chaos",
+        "params": {
+          "initial": 0.7847430035644941,
+          "r": 3.956410044302599,
+          "rate": 161.59196573039995
+        }
+      },
+      {
+        "active": true,
+        "category": "oscillator",
+        "depth": 1,
+        "id": 4,
+        "op": "fm",
+        "params": {
+          "index": 6.107515412481158,
+          "phase": 0.09260983789928612,
+          "ratio": 1.158401944400585
+        }
+      },
+      {
+        "active": true,
+        "category": "nonlinear",
+        "depth": 2,
+        "id": 5,
+        "op": "rectify",
+        "params": {
+          "amount": 0.7435724790273058
+        }
+      },
+      {
+        "active": false,
+        "category": "modulator",
+        "depth": 0,
+        "id": 6,
+        "op": "lfo",
+        "params": {
+          "phase": 0.07903647879525838,
+          "rate": 7.696553913627063
+        }
+      },
+      {
+        "active": true,
+        "category": "oscillator",
+        "depth": 3,
+        "id": 7,
+        "op": "fm",
+        "params": {
+          "index": 0.0,
+          "phase": 0.9462964993722273,
+          "ratio": 0.5643680451951901
+        }
+      },
+      {
+        "active": false,
+        "category": "source",
+        "depth": 0,
+        "id": 8,
+        "op": "pulse",
+        "params": {
+          "detune": 37.661114062117775,
+          "fm": 1.5680567404173764,
+          "phase": 0.17657582573174635,
+          "ratio": 0.5615221000229856,
+          "width": 0.40960432660200896
+        }
+      },
+      {
+        "active": true,
+        "category": "time",
+        "depth": 4,
+        "id": 9,
+        "op": "allpass",
+        "params": {
+          "feedback": 0.3282932466088378,
+          "time": 0.002577009311052078
+        }
+      },
+      {
+        "active": true,
+        "category": "modulator",
+        "depth": 0,
+        "id": 10,
+        "op": "decay",
+        "params": {
+          "curve": 1.883932088807923,
+          "time": 0.028090681272208096
+        }
+      },
+      {
+        "active": true,
+        "category": "operator",
+        "depth": 5,
+        "id": 11,
+        "op": "mul",
+        "params": {
+          "bias": 0.0,
+          "depth": 1.0
+        }
+      }
+    ],
+    "output": 11,
+    "schema": "ecosound.graph.v1"
+  },
+  "id": "eco-ba2fd102664a",
+  "lineage": [
+    {
+      "archive_transition": {
+        "inserted": true,
+        "previous_id": null,
+        "status": "new_cell"
+      },
+      "cell": [
+        3,
+        6
+      ],
+      "descriptors": {
+        "brightness": 0.3274623603725607,
+        "evolution": 0.5049663299651025,
+        "harmonicity": 0.36318661659666696,
+        "impulsiveness": 0.9806732362825901,
+        "noise": 0.005754411892902982
+      },
+      "event": {
+        "kind": "random_founder"
+      },
+      "generation": 0,
+      "genome": {
+        "gain": 0.6321322082541357,
+        "nodes": [
+          {
+            "inputs": [],
+            "op": "triangle",
+            "params": {
+              "detune": 4.205017031760068,
+              "fm": 2.2061741128210546,
+              "phase": 0.152799158785414,
+              "ratio": 0.36054301908445713
+            }
+          },
+          {
+            "inputs": [
+              0
+            ],
+            "op": "pm",
+            "params": {
+              "index": 0.0,
+              "phase": 0.07422511928851151,
+              "ratio": 1.3013057413350282
+            }
+          },
+          {
+            "inputs": [
+              1
+            ],
+            "op": "quantize",
+            "params": {
+              "levels": 12,
+              "mix": 0.8207457598285476
+            }
+          },
+          {
+            "inputs": [],
+            "op": "chaos",
+            "params": {
+              "initial": 0.7847430035644941,
+              "r": 3.956410044302599,
+              "rate": 161.59196573039995
+            }
+          },
+          {
+            "inputs": [
+              2
+            ],
+            "op": "fm",
+            "params": {
+              "index": 6.107515412481158,
+              "phase": 0.09260983789928612,
+              "ratio": 1.158401944400585
+            }
+          },
+          {
+            "inputs": [
+              4
+            ],
+            "op": "rectify",
+            "params": {
+              "amount": 0.7435724790273058
+            }
+          },
+          {
+            "inputs": [],
+            "op": "lfo",
+            "params": {
+              "phase": 0.07903647879525838,
+              "rate": 7.696553913627063
+            }
+          },
+          {
+            "inputs": [
+              5
+            ],
+            "op": "fm",
+            "params": {
+              "index": 0.0,
+              "phase": 0.9462964993722273,
+              "ratio": 0.5643680451951901
+            }
+          },
+          {
+            "inputs": [],
+            "op": "pulse",
+            "params": {
+              "detune": 37.661114062117775,
+              "fm": 1.5680567404173764,
+              "phase": 0.17657582573174635,
+              "ratio": 0.5615221000229856,
+              "width": 0.40960432660200896
+            }
+          },
+          {
+            "inputs": [
+              7
+            ],
+            "op": "allpass",
+            "params": {
+              "feedback": 0.3282932466088378,
+              "time": 0.002577009311052078
+            }
+          },
+          {
+            "inputs": [],
+            "op": "decay",
+            "params": {
+              "curve": 1.883932088807923,
+              "time": 0.028090681272208096
+            }
+          },
+          {
+            "inputs": [
+              9,
+              10
+            ],
+            "op": "mul",
+            "params": {
+              "bias": 0.0,
+              "depth": 1.0
+            }
+          }
+        ],
+        "output": 11,
+        "schema": "ecosound.genome.v1",
+        "seed": 1664323732144162544
+      },
+      "genome_id": "f5c3f26d8c4e2b2746fa03e7233a22e7bb90cef1766ce342f96302b3b17d9185",
+      "id": "4c34cbe5db48-0000035",
+      "parents": [],
+      "quality": 0.9838326510353246
+    },
+    {
+      "archive_transition": {
+        "inserted": true,
+        "previous_id": "4c34cbe5db48-0000035",
+        "status": "replacement"
+      },
+      "cell": [
+        3,
+        6
+      ],
+      "descriptors": {
+        "brightness": 0.3274623603725607,
+        "evolution": 0.5049663299651025,
+        "harmonicity": 0.36318661659666696,
+        "impulsiveness": 0.9806732362825901,
+        "noise": 0.005754411892902982
+      },
+      "event": {
+        "after": 0,
+        "attempts": 1,
+        "before": 2,
+        "kind": "rewire",
+        "node": 4,
+        "port": 0,
+        "strength": 0.35
+      },
+      "generation": 1,
+      "genome": {
+        "gain": 0.6321322082541357,
+        "nodes": [
+          {
+            "inputs": [],
+            "op": "triangle",
+            "params": {
+              "detune": 4.205017031760068,
+              "fm": 2.2061741128210546,
+              "phase": 0.152799158785414,
+              "ratio": 0.36054301908445713
+            }
+          },
+          {
+            "inputs": [
+              0
+            ],
+            "op": "pm",
+            "params": {
+              "index": 0.0,
+              "phase": 0.07422511928851151,
+              "ratio": 1.3013057413350282
+            }
+          },
+          {
+            "inputs": [
+              1
+            ],
+            "op": "quantize",
+            "params": {
+              "levels": 12,
+              "mix": 0.8207457598285476
+            }
+          },
+          {
+            "inputs": [],
+            "op": "chaos",
+            "params": {
+              "initial": 0.7847430035644941,
+              "r": 3.956410044302599,
+              "rate": 161.59196573039995
+            }
+          },
+          {
+            "inputs": [
+              0
+            ],
+            "op": "fm",
+            "params": {
+              "index": 6.107515412481158,
+              "phase": 0.09260983789928612,
+              "ratio": 1.158401944400585
+            }
+          },
+          {
+            "inputs": [
+              4
+            ],
+            "op": "rectify",
+            "params": {
+              "amount": 0.7435724790273058
+            }
+          },
+          {
+            "inputs": [],
+            "op": "lfo",
+            "params": {
+              "phase": 0.07903647879525838,
+              "rate": 7.696553913627063
+            }
+          },
+          {
+            "inputs": [
+              5
+            ],
+            "op": "fm",
+            "params": {
+              "index": 0.0,
+              "phase": 0.9462964993722273,
+              "ratio": 0.5643680451951901
+            }
+          },
+          {
+            "inputs": [],
+            "op": "pulse",
+            "params": {
+              "detune": 37.661114062117775,
+              "fm": 1.5680567404173764,
+              "phase": 0.17657582573174635,
+              "ratio": 0.5615221000229856,
+              "width": 0.40960432660200896
+            }
+          },
+          {
+            "inputs": [
+              7
+            ],
+            "op": "allpass",
+            "params": {
+              "feedback": 0.3282932466088378,
+              "time": 0.002577009311052078
+            }
+          },
+          {
+            "inputs": [],
+            "op": "decay",
+            "params": {
+              "curve": 1.883932088807923,
+              "time": 0.028090681272208096
+            }
+          },
+          {
+            "inputs": [
+              9,
+              10
+            ],
+            "op": "mul",
+            "params": {
+              "bias": 0.0,
+              "depth": 1.0
+            }
+          }
+        ],
+        "output": 11,
+        "schema": "ecosound.genome.v1",
+        "seed": 1664323732144162544
+      },
+      "genome_id": "ba2fd102664a091c5982e1e7a3cd0cf1370923b1c6ee8938b4af24255c66fab8",
+      "id": "4c34cbe5db48-0000047",
+      "parents": [
+        "4c34cbe5db48-0000035"
+      ],
+      "quality": 0.9869576510353246
+    }
+  ],
+  "metrics": {
+    "ac_rms": 0.026533336252197705,
+    "active_frame_ratio": 0.59375,
+    "attack_time_s": 0.0025,
+    "clipping_ratio": 0.0,
+    "crest_factor": 13.156326762380937,
+    "dc": 0.00010542742234989618,
+    "dc_ratio": 0.0035080816077923105,
+    "decay_time_s": 0.0175,
+    "dominant_frequency_hz": 132.8125,
+    "duration_s": 0.55,
+    "harmonicity": 0.36318661659666696,
+    "modulation_depth": 5.351908112698611,
+    "peak": 0.3603137840285105,
+    "periodicity": 0.36318661659666696,
+    "rms": 0.026533629827706143,
+    "silence_ratio": 0.8482386363636363,
+    "spectral_centroid_hz": 282.49978619016656,
+    "spectral_centroid_std_hz": 28.602764254043866,
+    "spectral_entropy": 0.2924143797771185,
+    "spectral_flatness": 3.5047323652081764e-05,
+    "spectral_flux": 0.08920376298600464,
+    "spectral_rolloff_hz": 169.29362377387943,
+    "spectral_spread_hz": 742.8565209512572,
+    "temporal_centroid": 0.012944780080830666,
+    "transient_density_hz": 0.9090909090909091,
+    "zero_crossing_rate": 0.0010228435049437436
+  },
+  "name": "Copper Choir",
+  "parents": [
+    "4c34cbe5db48-0000035"
+  ],
+  "phrase_analysis": [
+    {
+      "descriptors": {
+        "brightness": 0.33115648998043423,
+        "evolution": 0.5680056861230725,
+        "harmonicity": 0.007377140255189255,
+        "impulsiveness": 0.9877536348689415,
+        "noise": 0.002496033777722994
+      },
+      "finite": true,
+      "method": {
+        "hop_length": 512,
+        "n_fft": 2048,
+        "rolloff_fraction": 0.85,
+        "window": "hann_symmetric"
+      },
+      "metrics": {
+        "ac_rms": 0.014583179234489867,
+        "active_frame_ratio": 0.12121212121212122,
+        "attack_time_s": 0.004988662131519274,
+        "clipping_ratio": 0.0,
+        "crest_factor": 13.082698693228297,
+        "dc": 1.362847700370848e-05,
+        "dc_ratio": 0.0009345336043212861,
+        "decay_time_s": 0.019954648526077097,
+        "dominant_frequency_hz": 43.06640625,
+        "duration_s": 0.8,
+        "harmonicity": 0.007377140255189255,
+        "modulation_depth": 6.04611438529938,
+        "peak": 0.19078742322658251,
+        "periodicity": 0.007377140255189255,
+        "rms": 0.014583185602626125,
+        "silence_ratio": 0.8866213151927438,
+        "spectral_centroid_hz": 375.57182594119774,
+        "spectral_centroid_std_hz": 128.64684673757344,
+        "spectral_entropy": 0.19532900917761456,
+        "spectral_flatness": 6.230184619534121e-06,
+        "spectral_flux": 0.09974924951383614,
+        "spectral_rolloff_hz": 77.28741614194702,
+        "spectral_spread_hz": 1729.0383993743694,
+        "temporal_centroid": 0.010711483074049646,
+        "transient_density_hz": 1.25,
+        "zero_crossing_rate": 0.00011338189857989172
+      },
+      "reasons": [],
+      "schema_version": "ecosound.analysis.v1",
+      "viable": true
+    },
+    {
+      "descriptors": {
+        "brightness": 0.36307331851173774,
+        "evolution": 0.3623549150436762,
+        "harmonicity": 0.46521524182170787,
+        "impulsiveness": 0.9864298840010448,
+        "noise": 0.003086534877635013
+      },
+      "finite": true,
+      "method": {
+        "hop_length": 512,
+        "n_fft": 2048,
+        "rolloff_fraction": 0.85,
+        "window": "hann_symmetric"
+      },
+      "metrics": {
+        "ac_rms": 0.024296943179502248,
+        "active_frame_ratio": 1.0,
+        "attack_time_s": 0.004988662131519274,
+        "clipping_ratio": 0.0,
+        "crest_factor": 16.144667642938355,
+        "dc": 0.00010205565283611518,
+        "dc_ratio": 0.0042003124349180776,
+        "decay_time_s": 0.014965986394557823,
+        "dominant_frequency_hz": 129.19921875,
+        "duration_s": 0.8,
+        "harmonicity": 0.46521524182170787,
+        "modulation_depth": 6.742564663675182,
+        "peak": 0.39226953271972836,
+        "periodicity": 0.46521524182170787,
+        "rms": 0.02429715751326143,
+        "silence_ratio": 0.8961167800453514,
+        "spectral_centroid_hz": 456.13678649841444,
+        "spectral_centroid_std_hz": 66.59923859651497,
+        "spectral_entropy": 0.2485648210627891,
+        "spectral_flatness": 9.526697550857386e-06,
+        "spectral_flux": 0.01657674112100326,
+        "spectral_rolloff_hz": 149.85153787835787,
+        "spectral_spread_hz": 1882.9075784836828,
+        "temporal_centroid": 0.008039352152459326,
+        "transient_density_hz": 1.25,
+        "zero_crossing_rate": 0.00017007284786983758
+      },
+      "reasons": [],
+      "schema_version": "ecosound.analysis.v1",
+      "viable": true
+    },
+    {
+      "descriptors": {
+        "brightness": 0.3844970271115145,
+        "evolution": 0.3686237477285655,
+        "harmonicity": 0.6992188904486997,
+        "impulsiveness": 0.9866698416274243,
+        "noise": 0.0032555643447460033
+      },
+      "finite": true,
+      "method": {
+        "hop_length": 512,
+        "n_fft": 2048,
+        "rolloff_fraction": 0.85,
+        "window": "hann_symmetric"
+      },
+      "metrics": {
+        "ac_rms": 0.026141635966019542,
+        "active_frame_ratio": 1.0,
+        "attack_time_s": 0.0,
+        "clipping_ratio": 0.0,
+        "crest_factor": 18.98914608581828,
+        "dc": 0.00014032178134922607,
+        "dc_ratio": 0.005367673241543516,
+        "decay_time_s": 0.019954648526077097,
+        "dominant_frequency_hz": 193.798828125,
+        "duration_s": 0.8,
+        "harmonicity": 0.6992188904486997,
+        "modulation_depth": 6.9156965659781635,
+        "peak": 0.49641449565892004,
+        "periodicity": 0.6992188904486997,
+        "rms": 0.02614201256946771,
+        "silence_ratio": 0.9030612244897959,
+        "spectral_centroid_hz": 519.6952894458224,
+        "spectral_centroid_std_hz": 85.59606870033232,
+        "spectral_entropy": 0.2409664234295672,
+        "spectral_flatness": 1.0598699202781473e-05,
+        "spectral_flux": 0.017841440046880305,
+        "spectral_rolloff_hz": 214.14692836705663,
+        "spectral_spread_hz": 1878.2002554722267,
+        "temporal_centroid": 0.007192437970313366,
+        "transient_density_hz": 0.0,
+        "zero_crossing_rate": 0.0002834547464497293
+      },
+      "reasons": [],
+      "schema_version": "ecosound.analysis.v1",
+      "viable": true
+    },
+    {
+      "descriptors": {
+        "brightness": 0.40424661013278457,
+        "evolution": 0.3624589540751154,
+        "harmonicity": 0.7177111412726044,
+        "impulsiveness": 0.9858622809636203,
+        "noise": 0.0033607202257773996
+      },
+      "finite": true,
+      "method": {
+        "hop_length": 512,
+        "n_fft": 2048,
+        "rolloff_fraction": 0.85,
+        "window": "hann_symmetric"
+      },
+      "metrics": {
+        "ac_rms": 0.02917140394795229,
+        "active_frame_ratio": 1.0,
+        "attack_time_s": 0.0,
+        "clipping_ratio": 0.0,
+        "crest_factor": 18.65596333918897,
+        "dc": 0.00014867269903091638,
+        "dc_ratio": 0.005096455709901468,
+        "decay_time_s": 0.014965986394557823,
+        "dominant_frequency_hz": 258.3984375,
+        "duration_s": 0.8,
+        "harmonicity": 0.7177111412726044,
+        "modulation_depth": 6.951306976209934,
+        "peak": 0.5442277104989646,
+        "periodicity": 0.7177111412726044,
+        "rms": 0.02917178280232533,
+        "silence_ratio": 0.9059240362811791,
+        "spectral_centroid_hz": 586.1048832833728,
+        "spectral_centroid_std_hz": 75.64115877032333,
+        "spectral_entropy": 0.2403484921203123,
+        "spectral_flatness": 1.1294440435949295e-05,
+        "spectral_flux": 0.018323739356857993,
+        "spectral_rolloff_hz": 279.8230816025115,
+        "spectral_spread_hz": 1897.6116423254548,
+        "temporal_centroid": 0.007145710192866476,
+        "transient_density_hz": 0.0,
+        "zero_crossing_rate": 0.00039683664502962104
+      },
+      "reasons": [],
+      "schema_version": "ecosound.analysis.v1",
+      "viable": true
+    },
+    {
+      "descriptors": {
+        "brightness": 0.3631309948614502,
+        "evolution": 0.6348950177157515,
+        "harmonicity": 0.4652152418217201,
+        "impulsiveness": 0.9931948249398417,
+        "noise": 0.0030871815764843503
+      },
+      "finite": true,
+      "method": {
+        "hop_length": 512,
+        "n_fft": 2048,
+        "rolloff_fraction": 0.85,
+        "window": "hann_symmetric"
+      },
+      "metrics": {
+        "ac_rms": 0.008590304531462334,
+        "active_frame_ratio": 0.05185185185185185,
+        "attack_time_s": 0.004988662131519274,
+        "clipping_ratio": 0.0,
+        "crest_factor": 22.832007940649493,
+        "dc": 2.5513913209028794e-05,
+        "dc_ratio": 0.0029700694058327516,
+        "decay_time_s": 0.014965986394557823,
+        "dominant_frequency_hz": 129.19921875,
+        "duration_s": 1.6,
+        "harmonicity": 0.4652152418217201,
+        "modulation_depth": 9.569910191406514,
+        "peak": 0.19613476635986418,
+        "periodicity": 0.4652152418217201,
+        "rms": 0.008590342420592414,
+        "silence_ratio": 0.953798185941043,
+        "spectral_centroid_hz": 456.2970070796258,
+        "spectral_centroid_std_hz": 66.41990992701983,
+        "spectral_entropy": 0.2485739152998363,
+        "spectral_flatness": 9.530690086184397e-06,
+        "spectral_flux": 0.15289122010373335,
+        "spectral_rolloff_hz": 149.8656479461934,
+        "spectral_spread_hz": 1883.357076480379,
+        "temporal_centroid": 0.004018775615998204,
+        "transient_density_hz": 0.625,
+        "zero_crossing_rate": 8.503521875310024e-05
+      },
+      "reasons": [],
+      "schema_version": "ecosound.analysis.v1",
+      "viable": true
+    },
+    {
+      "descriptors": {
+        "brightness": 0.36313099486145023,
+        "evolution": 0.6348950177157516,
+        "harmonicity": 0.46521524182171975,
+        "impulsiveness": 0.9931948249398417,
+        "noise": 0.003087181576484377
+      },
+      "finite": true,
+      "method": {
+        "hop_length": 512,
+        "n_fft": 2048,
+        "rolloff_fraction": 0.85,
+        "window": "hann_symmetric"
+      },
+      "metrics": {
+        "ac_rms": 0.02147576132865583,
+        "active_frame_ratio": 0.05185185185185185,
+        "attack_time_s": 0.004988662131519274,
+        "clipping_ratio": 0.0,
+        "crest_factor": 22.832007940649497,
+        "dc": 6.378478302257356e-05,
+        "dc_ratio": 0.0029700694058328253,
+        "decay_time_s": 0.014965986394557823,
+        "dominant_frequency_hz": 129.19921875,
+        "duration_s": 1.6,
+        "harmonicity": 0.46521524182171975,
+        "modulation_depth": 9.569910191406509,
+        "peak": 0.49033691589966055,
+        "periodicity": 0.46521524182171975,
+        "rms": 0.021475856051481036,
+        "silence_ratio": 0.9461734693877552,
+        "spectral_centroid_hz": 456.29700707962587,
+        "spectral_centroid_std_hz": 66.41990992701979,
+        "spectral_entropy": 0.24857391529983622,
+        "spectral_flatness": 9.530690086184565e-06,
+        "spectral_flux": 0.15289122010373343,
+        "spectral_rolloff_hz": 149.8656479461934,
+        "spectral_spread_hz": 1883.3570764803746,
+        "temporal_centroid": 0.004018775615998203,
+        "transient_density_hz": 0.625,
+        "zero_crossing_rate": 8.503521875310024e-05
+      },
+      "reasons": [],
+      "schema_version": "ecosound.analysis.v1",
+      "viable": true
+    }
+  ],
+  "phrase_url": "/archive/phrases/eco-ba2fd102664a.wav",
+  "provenance": {
+    "campaign_config": {
+      "axes": [
+        "brightness",
+        "evolution"
+      ],
+      "batch_size": 8,
+      "bins": [
+        12,
+        12
+      ],
+      "checkpoint_every": 64,
+      "crossover_rate": 0.12,
+      "duration": 0.55,
+      "evaluations": 128,
+      "gate_ratio": 0.62,
+      "initial_population": 32,
+      "mode": "topology",
+      "name": "pilot-001",
+      "novelty_history_limit": 1024,
+      "novelty_k": 10,
+      "probe_pitches": [
+        110.0,
+        440.0
+      ],
+      "probe_velocities": [
+        0.8,
+        0.8
+      ],
+      "random_injection": 0.15,
+      "sample_rate": 16000,
+      "seed": 20261201,
+      "target": "any",
+      "workers": 1
+    },
+    "campaign_source": {
+      "environment": {
+        "byteorder": "little",
+        "ecosound": "0.1.0",
+        "engine": "ecosound-dsp-1",
+        "machine": "x86_64",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "system": "Linux"
+      },
+      "source": {
+        "engine_version": "ecosound-dsp-1",
+        "files": {
+          "analysis.py": "a6b5910dc4b838b01242e563e9f7eae06255c1ec1cd4c44eeefd58dbde00d976",
+          "dsp.py": "8b8bf1da92dcf29bd84fee755d0359e1ede6fdafc8d1f29f4a2e87ca9a9d6d4a",
+          "evolution.py": "04322d9a7b1ea28951d138ee9d764dfca014de11005a0af1972a51926e0725ef",
+          "genome.py": "99d7f6a18275389bdb0ee4d04ab92085e3d012ab6f953db94c9d340ce288d9a2"
+        },
+        "schema": "ecosound.source.v1",
+        "sha256": "70cdbcdadb8f35ec5f8d42844794c31d3fd67230f915958905f49f57b877603a"
+      }
+    },
+    "environment": {
+      "byteorder": "little",
+      "ecosound": "0.1.0",
+      "engine": "ecosound-dsp-1",
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "python": "3.12.14",
+      "scipy": "1.17.0",
+      "system": "Linux"
+    },
+    "phrase": {
+      "duration_s": 6.88,
+      "float64_sha256": "19f5560d06fed8055f419ecf3701503930b29f1eda4bd4d6ff4488db072c7480",
+      "gap_seconds": 0.08,
+      "notes": [
+        {
+          "config": {
+            "duration": 0.8,
+            "gate": 0.48,
+            "oversample": 2,
+            "pitch": 110.0,
+            "sample_rate": 44100,
+            "seed": 0,
+            "velocity": 0.65
+          },
+          "diagnostics": {
+            "active_nodes": 7,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "triangle",
+                "peak": 0.9873389683763376
+              },
+              {
+                "guarded_samples": 0,
+                "node": 4,
+                "op": "fm",
+                "peak": 0.9999999992655298
+              },
+              {
+                "guarded_samples": 0,
+                "node": 5,
+                "op": "rectify",
+                "peak": 0.9999999981619345
+              },
+              {
+                "guarded_samples": 0,
+                "node": 7,
+                "op": "fm",
+                "peak": 0.999999999999902
+              },
+              {
+                "guarded_samples": 0,
+                "node": 9,
+                "op": "allpass",
+                "peak": 1.0327658060429397
+              },
+              {
+                "guarded_samples": 0,
+                "node": 10,
+                "op": "decay",
+                "peak": 1.0
+              },
+              {
+                "guarded_samples": 0,
+                "node": 11,
+                "op": "mul",
+                "peak": 0.5020783624906052
+              }
+            ],
+            "node_samples": 493920,
+            "output_dc": 1.362847700370848e-05,
+            "output_peak": 0.19078742322658251,
+            "output_rms": 0.014583185602626125,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.19067385063809283,
+            "raw_dc": 0.0008521279213078217,
+            "raw_peak": 0.20629693759857434,
+            "raw_rms": 0.015597859742123197,
+            "total_nodes": 12,
+            "weighted_samples": 776160.0
+          },
+          "float64_sha256": "6e7dffb6fd729d344d768b033aa7146db0c8b4718c56074b885e9a53e84eb964"
+        },
+        {
+          "config": {
+            "duration": 0.8,
+            "gate": 0.48,
+            "oversample": 2,
+            "pitch": 220.0,
+            "sample_rate": 44100,
+            "seed": 0,
+            "velocity": 0.8
+          },
+          "diagnostics": {
+            "active_nodes": 7,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "triangle",
+                "peak": 0.9873389637372294
+              },
+              {
+                "guarded_samples": 0,
+                "node": 4,
+                "op": "fm",
+                "peak": 0.9999999999402976
+              },
+              {
+                "guarded_samples": 0,
+                "node": 5,
+                "op": "rectify",
+                "peak": 0.999999999879799
+              },
+              {
+                "guarded_samples": 0,
+                "node": 7,
+                "op": "fm",
+                "peak": 0.999999999999902
+              },
+              {
+                "guarded_samples": 0,
+                "node": 9,
+                "op": "allpass",
+                "peak": 1.0675950425648644
+              },
+              {
+                "guarded_samples": 0,
+                "node": 10,
+                "op": "decay",
+                "peak": 1.0
+              },
+              {
+                "guarded_samples": 0,
+                "node": 11,
+                "op": "mul",
+                "peak": 0.7954940492737358
+              }
+            ],
+            "node_samples": 493920,
+            "output_dc": 0.00010205565283611518,
+            "output_peak": 0.39226953271972836,
+            "output_rms": 0.02429715751326143,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.38999401324028743,
+            "raw_dc": 0.0005779269779116361,
+            "raw_peak": 0.40228592801634466,
+            "raw_rms": 0.025080828019758153,
+            "total_nodes": 12,
+            "weighted_samples": 776160.0
+          },
+          "float64_sha256": "5e218df25673a5f42c7ac07e0b3f52f932633f061d613f5c5f80b66b63f7a7ca"
+        },
+        {
+          "config": {
+            "duration": 0.8,
+            "gate": 0.48,
+            "oversample": 2,
+            "pitch": 329.6275569128699,
+            "sample_rate": 44100,
+            "seed": 0,
+            "velocity": 0.8
+          },
+          "diagnostics": {
+            "active_nodes": 7,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "triangle",
+                "peak": 0.9873389681907742
+              },
+              {
+                "guarded_samples": 0,
+                "node": 4,
+                "op": "fm",
+                "peak": 0.9999999996232325
+              },
+              {
+                "guarded_samples": 0,
+                "node": 5,
+                "op": "rectify",
+                "peak": 0.9999999996232325
+              },
+              {
+                "guarded_samples": 0,
+                "node": 7,
+                "op": "fm",
+                "peak": 0.9999999999971062
+              },
+              {
+                "guarded_samples": 0,
+                "node": 9,
+                "op": "allpass",
+                "peak": 1.2183764539367448
+              },
+              {
+                "guarded_samples": 0,
+                "node": 10,
+                "op": "decay",
+                "peak": 1.0
+              },
+              {
+                "guarded_samples": 0,
+                "node": 11,
+                "op": "mul",
+                "peak": 1.0045395547006448
+              }
+            ],
+            "node_samples": 493920,
+            "output_dc": 0.00014032178134922607,
+            "output_peak": 0.49641449565892004,
+            "output_rms": 0.02614201256946771,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.4964143838768458,
+            "raw_dc": 0.0003895890526604671,
+            "raw_peak": 0.5080014455932359,
+            "raw_rms": 0.02680927699899597,
+            "total_nodes": 12,
+            "weighted_samples": 776160.0
+          },
+          "float64_sha256": "2beae610138bafba73e3a14d1f3ed2f3f71da39d9ac2991823a7450baa07aaa1"
+        },
+        {
+          "config": {
+            "duration": 0.8,
+            "gate": 0.48,
+            "oversample": 2,
+            "pitch": 440.0,
+            "sample_rate": 44100,
+            "seed": 0,
+            "velocity": 0.9
+          },
+          "diagnostics": {
+            "active_nodes": 7,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "triangle",
+                "peak": 0.9873389646221022
+              },
+              {
+                "guarded_samples": 0,
+                "node": 4,
+                "op": "fm",
+                "peak": 0.9999999978261049
+              },
+              {
+                "guarded_samples": 0,
+                "node": 5,
+                "op": "rectify",
+                "peak": 0.9999999975225785
+              },
+              {
+                "guarded_samples": 0,
+                "node": 7,
+                "op": "fm",
+                "peak": 0.999999999999902
+              },
+              {
+                "guarded_samples": 0,
+                "node": 9,
+                "op": "allpass",
+                "peak": 1.1312712248993453
+              },
+              {
+                "guarded_samples": 0,
+                "node": 10,
+                "op": "decay",
+                "peak": 1.0
+              },
+              {
+                "guarded_samples": 0,
+                "node": 11,
+                "op": "mul",
+                "peak": 0.9767620135192137
+              }
+            ],
+            "node_samples": 493920,
+            "output_dc": 0.00014867269903091638,
+            "output_peak": 0.5442277104989646,
+            "output_rms": 0.02917178280232533,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.544279766007099,
+            "raw_dc": 0.00032993806549704594,
+            "raw_peak": 0.5556984556901909,
+            "raw_rms": 0.02982584445674712,
+            "total_nodes": 12,
+            "weighted_samples": 776160.0
+          },
+          "float64_sha256": "b145d3807707b850a49101eaf5649fe1cbef035475269db52d6fc98f4da53110"
+        },
+        {
+          "config": {
+            "duration": 1.6,
+            "gate": 1.1,
+            "oversample": 2,
+            "pitch": 220.0,
+            "sample_rate": 44100,
+            "seed": 0,
+            "velocity": 0.4
+          },
+          "diagnostics": {
+            "active_nodes": 7,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "triangle",
+                "peak": 0.9873389654287611
+              },
+              {
+                "guarded_samples": 0,
+                "node": 4,
+                "op": "fm",
+                "peak": 0.9999999999515646
+              },
+              {
+                "guarded_samples": 0,
+                "node": 5,
+                "op": "rectify",
+                "peak": 0.999999999879799
+              },
+              {
+                "guarded_samples": 0,
+                "node": 7,
+                "op": "fm",
+                "peak": 0.999999999999902
+              },
+              {
+                "guarded_samples": 0,
+                "node": 9,
+                "op": "allpass",
+                "peak": 1.0675950425648644
+              },
+              {
+                "guarded_samples": 0,
+                "node": 10,
+                "op": "decay",
+                "peak": 1.0
+              },
+              {
+                "guarded_samples": 0,
+                "node": 11,
+                "op": "mul",
+                "peak": 0.7954940492737358
+              }
+            ],
+            "node_samples": 987840,
+            "output_dc": 2.5513913209028794e-05,
+            "output_peak": 0.19613476635986418,
+            "output_rms": 0.008590342420592414,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.19499700662014371,
+            "raw_dc": 0.00014448174447790902,
+            "raw_peak": 0.20114296400817233,
+            "raw_rms": 0.008867411785272278,
+            "total_nodes": 12,
+            "weighted_samples": 1552320.0
+          },
+          "float64_sha256": "f5f186f1f34d89ccbb5ab5a67f935216831b7b6f0026807c7bfb53c708f08620"
+        },
+        {
+          "config": {
+            "duration": 1.6,
+            "gate": 1.1,
+            "oversample": 2,
+            "pitch": 220.0,
+            "sample_rate": 44100,
+            "seed": 0,
+            "velocity": 1.0
+          },
+          "diagnostics": {
+            "active_nodes": 7,
+            "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+            "finite": true,
+            "limited_fraction": 0.0,
+            "node_guarded_fraction": 0.0,
+            "node_guarded_samples": 0,
+            "node_peaks": [
+              {
+                "guarded_samples": 0,
+                "node": 0,
+                "op": "triangle",
+                "peak": 0.9873389654287611
+              },
+              {
+                "guarded_samples": 0,
+                "node": 4,
+                "op": "fm",
+                "peak": 0.9999999999515646
+              },
+              {
+                "guarded_samples": 0,
+                "node": 5,
+                "op": "rectify",
+                "peak": 0.999999999879799
+              },
+              {
+                "guarded_samples": 0,
+                "node": 7,
+                "op": "fm",
+                "peak": 0.999999999999902
+              },
+              {
+                "guarded_samples": 0,
+                "node": 9,
+                "op": "allpass",
+                "peak": 1.0675950425648644
+              },
+              {
+                "guarded_samples": 0,
+                "node": 10,
+                "op": "decay",
+                "peak": 1.0
+              },
+              {
+                "guarded_samples": 0,
+                "node": 11,
+                "op": "mul",
+                "peak": 0.7954940492737358
+              }
+            ],
+            "node_samples": 987840,
+            "output_dc": 6.378478302257356e-05,
+            "output_peak": 0.49033691589966055,
+            "output_rms": 0.021475856051481036,
+            "post_resample_clipped_samples": 0,
+            "prelimit_peak": 0.4874925165503595,
+            "raw_dc": 0.0003612043611947727,
+            "raw_peak": 0.5028574100204308,
+            "raw_rms": 0.022168529463180695,
+            "total_nodes": 12,
+            "weighted_samples": 1552320.0
+          },
+          "float64_sha256": "bd3d0aadd294ec4bba1411d241cf262a5f3354e845f824b447e4fa65707890b3"
+        }
+      ],
+      "schema": "ecosound.phrase.v1",
+      "wav": {
+        "dither": "none",
+        "duration_s": 6.88,
+        "float64_sha256": "19f5560d06fed8055f419ecf3701503930b29f1eda4bd4d6ff4488db072c7480",
+        "format": "PCM_S16LE",
+        "frames": 303408,
+        "normalization": "none",
+        "sample_rate": 44100,
+        "sha256": "04b002e1fce31dd66e7cadce8026c53f7304258824756363056b9f31d20c69d8"
+      }
+    },
+    "preview": {
+      "config": {
+        "duration": 2.4,
+        "gate": 1.45,
+        "oversample": 2,
+        "pitch": 220.0,
+        "sample_rate": 44100,
+        "seed": 0,
+        "velocity": 0.8
+      },
+      "diagnostics": {
+        "active_nodes": 7,
+        "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+        "finite": true,
+        "limited_fraction": 0.0,
+        "node_guarded_fraction": 0.0,
+        "node_guarded_samples": 0,
+        "node_peaks": [
+          {
+            "guarded_samples": 0,
+            "node": 0,
+            "op": "triangle",
+            "peak": 0.9873389668074363
+          },
+          {
+            "guarded_samples": 0,
+            "node": 4,
+            "op": "fm",
+            "peak": 0.9999999999515646
+          },
+          {
+            "guarded_samples": 0,
+            "node": 5,
+            "op": "rectify",
+            "peak": 0.999999999879799
+          },
+          {
+            "guarded_samples": 0,
+            "node": 7,
+            "op": "fm",
+            "peak": 0.999999999999902
+          },
+          {
+            "guarded_samples": 0,
+            "node": 9,
+            "op": "allpass",
+            "peak": 1.0675950425648644
+          },
+          {
+            "guarded_samples": 0,
+            "node": 10,
+            "op": "decay",
+            "peak": 1.0
+          },
+          {
+            "guarded_samples": 0,
+            "node": 11,
+            "op": "mul",
+            "peak": 0.7954940492737358
+          }
+        ],
+        "node_samples": 1481760,
+        "output_dc": 3.401855094537171e-05,
+        "output_peak": 0.39226953271972836,
+        "output_rms": 0.014027970430824226,
+        "post_resample_clipped_samples": 0,
+        "prelimit_peak": 0.38999401324028743,
+        "raw_dc": 0.00019264232597054545,
+        "raw_peak": 0.40228592801634466,
+        "raw_rms": 0.014480422808706078,
+        "total_nodes": 12,
+        "weighted_samples": 2328480.0
+      },
+      "float64_sha256": "46b087ea245d4925e50da28e436ff488946f203b58c374ed7fcc7c17fba31213",
+      "wav": {
+        "dither": "none",
+        "duration_s": 2.4,
+        "float64_sha256": "46b087ea245d4925e50da28e436ff488946f203b58c374ed7fcc7c17fba31213",
+        "format": "PCM_S16LE",
+        "frames": 105840,
+        "normalization": "none",
+        "sample_rate": 44100,
+        "sha256": "969aae0899ebbea528101cf7dd8ded173ffbf937b808a49ae0b6708e777bb618"
+      }
+    },
+    "source": {
+      "engine_version": "ecosound-dsp-1",
+      "files": {
+        "analysis.py": "a6b5910dc4b838b01242e563e9f7eae06255c1ec1cd4c44eeefd58dbde00d976",
+        "dsp.py": "8b8bf1da92dcf29bd84fee755d0359e1ede6fdafc8d1f29f4a2e87ca9a9d6d4a",
+        "evolution.py": "04322d9a7b1ea28951d138ee9d764dfca014de11005a0af1972a51926e0725ef",
+        "genome.py": "99d7f6a18275389bdb0ee4d04ab92085e3d012ab6f953db94c9d340ce288d9a2"
+      },
+      "schema": "ecosound.source.v1",
+      "sha256": "70cdbcdadb8f35ec5f8d42844794c31d3fd67230f915958905f49f57b877603a"
+    }
+  },
+  "qualification": {
+    "classification": "heuristic",
+    "human_listened": false,
+    "numerical": "passed",
+    "phrase_notes": 6
+  },
+  "quality": 0.9869576510353246,
+  "quality_components": {
+    "audibility": 1.0,
+    "guard_cleanliness": 1.0,
+    "headroom": 1.0,
+    "low_dc": 0.9859676735688307,
+    "parsimony": 0.78125,
+    "spectral_activity": 1.0
+  },
+  "record_url": "/archive/instruments/eco-ba2fd102664a.json",
+  "schema": "ecosound.instrument.v1",
+  "search_probes": [
+    {
+      "analysis": {
+        "descriptors": {
+          "brightness": 0.2530238807185528,
+          "evolution": 0.5974690686030855,
+          "harmonicity": 0.010222696516604663,
+          "impulsiveness": 0.9820229417155565,
+          "noise": 0.004363704368331952
+        },
+        "finite": true,
+        "method": {
+          "hop_length": 256,
+          "n_fft": 1024,
+          "rolloff_fraction": 0.85,
+          "window": "hann_symmetric"
+        },
+        "metrics": {
+          "ac_rms": 0.021712610837799764,
+          "active_frame_ratio": 0.1875,
+          "attack_time_s": 0.005,
+          "clipping_ratio": 0.0,
+          "crest_factor": 10.827212826086667,
+          "dc": 2.0569573590448968e-05,
+          "dc_ratio": 0.0009473556410921688,
+          "decay_time_s": 0.02,
+          "dominant_frequency_hz": 15.625,
+          "duration_s": 0.55,
+          "harmonicity": 0.010222696516604663,
+          "modulation_depth": 4.974536180872218,
+          "peak": 0.23508716404421023,
+          "periodicity": 0.010222696516604663,
+          "rms": 0.021712620581152735,
+          "silence_ratio": 0.8301136363636363,
+          "spectral_centroid_hz": 180.57806538467412,
+          "spectral_centroid_std_hz": 39.76851678642525,
+          "spectral_entropy": 0.273133653573833,
+          "spectral_flatness": 1.9041915814199364e-05,
+          "spectral_flux": 0.126711639825567,
+          "spectral_rolloff_hz": 73.99287851319968,
+          "spectral_spread_hz": 702.5779813244629,
+          "temporal_centroid": 0.015523874156870893,
+          "transient_density_hz": 1.8181818181818181,
+          "zero_crossing_rate": 0.0004545971133083305
+        },
+        "reasons": [],
+        "schema_version": "ecosound.analysis.v1",
+        "viable": true
+      },
+      "audio_hash": "da606c96318f9f79950112a94e016c31c0481bc204a77ce742f27730413976b4",
+      "diagnostics": {
+        "active_nodes": 7,
+        "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+        "finite": true,
+        "limited_fraction": 0.0,
+        "node_guarded_fraction": 0.0,
+        "node_guarded_samples": 0,
+        "node_peaks": [
+          {
+            "guarded_samples": 0,
+            "node": 0,
+            "op": "triangle",
+            "peak": 0.9873388149306533
+          },
+          {
+            "guarded_samples": 0,
+            "node": 4,
+            "op": "fm",
+            "peak": 0.9999999419451535
+          },
+          {
+            "guarded_samples": 0,
+            "node": 5,
+            "op": "rectify",
+            "peak": 0.9999987635724177
+          },
+          {
+            "guarded_samples": 0,
+            "node": 7,
+            "op": "fm",
+            "peak": 0.999999996499806
+          },
+          {
+            "guarded_samples": 0,
+            "node": 9,
+            "op": "allpass",
+            "peak": 1.0326086724484533
+          },
+          {
+            "guarded_samples": 0,
+            "node": 10,
+            "op": "decay",
+            "peak": 1.0
+          },
+          {
+            "guarded_samples": 0,
+            "node": 11,
+            "op": "mul",
+            "peak": 0.5010775199176751
+          }
+        ],
+        "node_samples": 61600,
+        "output_dc": 2.0569573590448968e-05,
+        "output_peak": 0.23508716404421023,
+        "output_rms": 0.021712620581152735,
+        "post_resample_clipped_samples": 0,
+        "prelimit_peak": 0.23508716404421023,
+        "raw_dc": 0.0015239540055156705,
+        "raw_peak": 0.25339779133765256,
+        "raw_rms": 0.0232151145688606,
+        "total_nodes": 12,
+        "weighted_samples": 96800.0
+      },
+      "index": 0,
+      "provenance": {
+        "audio_sha256": "da606c96318f9f79950112a94e016c31c0481bc204a77ce742f27730413976b4",
+        "config": {
+          "duration": 0.55,
+          "gate": 0.341,
+          "oversample": 1,
+          "pitch": 110.0,
+          "sample_rate": 16000,
+          "seed": 0,
+          "velocity": 0.8
+        },
+        "diagnostics": {
+          "active_nodes": 7,
+          "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+          "finite": true,
+          "limited_fraction": 0.0,
+          "node_guarded_fraction": 0.0,
+          "node_guarded_samples": 0,
+          "node_peaks": [
+            {
+              "guarded_samples": 0,
+              "node": 0,
+              "op": "triangle",
+              "peak": 0.9873388149306533
+            },
+            {
+              "guarded_samples": 0,
+              "node": 4,
+              "op": "fm",
+              "peak": 0.9999999419451535
+            },
+            {
+              "guarded_samples": 0,
+              "node": 5,
+              "op": "rectify",
+              "peak": 0.9999987635724177
+            },
+            {
+              "guarded_samples": 0,
+              "node": 7,
+              "op": "fm",
+              "peak": 0.999999996499806
+            },
+            {
+              "guarded_samples": 0,
+              "node": 9,
+              "op": "allpass",
+              "peak": 1.0326086724484533
+            },
+            {
+              "guarded_samples": 0,
+              "node": 10,
+              "op": "decay",
+              "peak": 1.0
+            },
+            {
+              "guarded_samples": 0,
+              "node": 11,
+              "op": "mul",
+              "peak": 0.5010775199176751
+            }
+          ],
+          "node_samples": 61600,
+          "output_dc": 2.0569573590448968e-05,
+          "output_peak": 0.23508716404421023,
+          "output_rms": 0.021712620581152735,
+          "post_resample_clipped_samples": 0,
+          "prelimit_peak": 0.23508716404421023,
+          "raw_dc": 0.0015239540055156705,
+          "raw_peak": 0.25339779133765256,
+          "raw_rms": 0.0232151145688606,
+          "total_nodes": 12,
+          "weighted_samples": 96800.0
+        },
+        "engine_version": "ecosound-dsp-1",
+        "genome_id": "ba2fd102664a091c5982e1e7a3cd0cf1370923b1c6ee8938b4af24255c66fab8",
+        "machine": "x86_64",
+        "numpy_version": "2.3.5",
+        "pcm16_sha256": "f1a6afc06eb597e10eb77bfcd046acda0d2302ba9084886d9c68fd91f0a06ddd",
+        "platform": "Linux",
+        "python_version": "3.12.14",
+        "samples": 8800,
+        "schema": "ecosound.render.v1",
+        "scipy_version": "1.17.0"
+      },
+      "render_config": {
+        "duration": 0.55,
+        "gate": 0.341,
+        "oversample": 1,
+        "pitch": 110.0,
+        "sample_rate": 16000,
+        "seed": 0,
+        "velocity": 0.8
+      }
+    },
+    {
+      "analysis": {
+        "descriptors": {
+          "brightness": 0.40190084002656856,
+          "evolution": 0.4124635913271195,
+          "harmonicity": 0.7161505366767292,
+          "impulsiveness": 0.9793235308496236,
+          "noise": 0.007145119417474012
+        },
+        "finite": true,
+        "method": {
+          "hop_length": 256,
+          "n_fft": 1024,
+          "rolloff_fraction": 0.85,
+          "window": "hann_symmetric"
+        },
+        "metrics": {
+          "ac_rms": 0.03135406166659565,
+          "active_frame_ratio": 1.0,
+          "attack_time_s": 0.0,
+          "clipping_ratio": 0.0,
+          "crest_factor": 15.485440698675207,
+          "dc": 0.0001902852711093434,
+          "dc_ratio": 0.006068807574492453,
+          "decay_time_s": 0.015,
+          "dominant_frequency_hz": 250.0,
+          "duration_s": 0.55,
+          "harmonicity": 0.7161505366767292,
+          "modulation_depth": 5.729280044525004,
+          "peak": 0.4855404040128108,
+          "periodicity": 0.7161505366767292,
+          "rms": 0.031354639074259553,
+          "silence_ratio": 0.8663636363636363,
+          "spectral_centroid_hz": 384.421506995659,
+          "spectral_centroid_std_hz": 17.43701172166248,
+          "spectral_entropy": 0.3116951059804039,
+          "spectral_flatness": 5.105273148996416e-05,
+          "spectral_flux": 0.051695886146442306,
+          "spectral_rolloff_hz": 264.5943690345592,
+          "spectral_spread_hz": 783.1350605780514,
+          "temporal_centroid": 0.01036568600479044,
+          "transient_density_hz": 0.0,
+          "zero_crossing_rate": 0.0015910898965791568
+        },
+        "reasons": [],
+        "schema_version": "ecosound.analysis.v1",
+        "viable": true
+      },
+      "audio_hash": "8bffac39c8066d4e8d655c927be342a93919ba1c534cbf824f4afab05c279699",
+      "diagnostics": {
+        "active_nodes": 7,
+        "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+        "finite": true,
+        "limited_fraction": 0.0,
+        "node_guarded_fraction": 0.0,
+        "node_guarded_samples": 0,
+        "node_peaks": [
+          {
+            "guarded_samples": 0,
+            "node": 0,
+            "op": "triangle",
+            "peak": 0.987338734484321
+          },
+          {
+            "guarded_samples": 0,
+            "node": 4,
+            "op": "fm",
+            "peak": 0.9999997696648559
+          },
+          {
+            "guarded_samples": 0,
+            "node": 5,
+            "op": "rectify",
+            "peak": 0.9999990086073599
+          },
+          {
+            "guarded_samples": 0,
+            "node": 7,
+            "op": "fm",
+            "peak": 0.999999996499806
+          },
+          {
+            "guarded_samples": 0,
+            "node": 9,
+            "op": "allpass",
+            "peak": 1.1342022047798306
+          },
+          {
+            "guarded_samples": 0,
+            "node": 10,
+            "op": "decay",
+            "peak": 1.0
+          },
+          {
+            "guarded_samples": 0,
+            "node": 11,
+            "op": "mul",
+            "peak": 0.9802318664654083
+          }
+        ],
+        "node_samples": 61600,
+        "output_dc": 0.0001902852711093434,
+        "output_peak": 0.4855404040128108,
+        "output_rms": 0.031354639074259553,
+        "post_resample_clipped_samples": 0,
+        "prelimit_peak": 0.4855404040128108,
+        "raw_dc": 0.00042094191367599134,
+        "raw_peak": 0.49570890747988133,
+        "raw_rms": 0.03204687535077721,
+        "total_nodes": 12,
+        "weighted_samples": 96800.0
+      },
+      "index": 1,
+      "provenance": {
+        "audio_sha256": "8bffac39c8066d4e8d655c927be342a93919ba1c534cbf824f4afab05c279699",
+        "config": {
+          "duration": 0.55,
+          "gate": 0.341,
+          "oversample": 1,
+          "pitch": 440.0,
+          "sample_rate": 16000,
+          "seed": 0,
+          "velocity": 0.8
+        },
+        "diagnostics": {
+          "active_nodes": 7,
+          "antialias": "polyblep-saw-pulse; finite-harmonic-triangle; optional-oversampling; nonlinear-aliasing-not-eliminated",
+          "finite": true,
+          "limited_fraction": 0.0,
+          "node_guarded_fraction": 0.0,
+          "node_guarded_samples": 0,
+          "node_peaks": [
+            {
+              "guarded_samples": 0,
+              "node": 0,
+              "op": "triangle",
+              "peak": 0.987338734484321
+            },
+            {
+              "guarded_samples": 0,
+              "node": 4,
+              "op": "fm",
+              "peak": 0.9999997696648559
+            },
+            {
+              "guarded_samples": 0,
+              "node": 5,
+              "op": "rectify",
+              "peak": 0.9999990086073599
+            },
+            {
+              "guarded_samples": 0,
+              "node": 7,
+              "op": "fm",
+              "peak": 0.999999996499806
+            },
+            {
+              "guarded_samples": 0,
+              "node": 9,
+              "op": "allpass",
+              "peak": 1.1342022047798306
+            },
+            {
+              "guarded_samples": 0,
+              "node": 10,
+              "op": "decay",
+              "peak": 1.0
+            },
+            {
+              "guarded_samples": 0,
+              "node": 11,
+              "op": "mul",
+              "peak": 0.9802318664654083
+            }
+          ],
+          "node_samples": 61600,
+          "output_dc": 0.0001902852711093434,
+          "output_peak": 0.4855404040128108,
+          "output_rms": 0.031354639074259553,
+          "post_resample_clipped_samples": 0,
+          "prelimit_peak": 0.4855404040128108,
+          "raw_dc": 0.00042094191367599134,
+          "raw_peak": 0.49570890747988133,
+          "raw_rms": 0.03204687535077721,
+          "total_nodes": 12,
+          "weighted_samples": 96800.0
+        },
+        "engine_version": "ecosound-dsp-1",
+        "genome_id": "ba2fd102664a091c5982e1e7a3cd0cf1370923b1c6ee8938b4af24255c66fab8",
+        "machine": "x86_64",
+        "numpy_version": "2.3.5",
+        "pcm16_sha256": "89d7526ad5b364ffcc76ec9f3620344327c047231bd8c1eb84e4335f897c0ff0",
+        "platform": "Linux",
+        "python_version": "3.12.14",
+        "samples": 8800,
+        "schema": "ecosound.render.v1",
+        "scipy_version": "1.17.0"
+      },
+      "render_config": {
+        "duration": 0.55,
+        "gate": 0.341,
+        "oversample": 1,
+        "pitch": 440.0,
+        "sample_rate": 16000,
+        "seed": 0,
+        "velocity": 0.8
+      }
+    }
+  ],
+  "tags": [
+    "frequency modulation",
+    "transient",
+    "temporal motion"
+  ],
+  "visual_url": "/archive/visuals/eco-ba2fd102664a.svg",
+  "visuals": {
+    "duration_s": 2.4,
+    "envelope": [
+      [
+        0.00749,
+        0.176435
+      ],
+      [
+        0.02249,
+        0.01913
+      ],
+      [
+        0.03749,
+        0.003461
+      ],
+      [
+        0.05249,
+        0.00112
+      ],
+      [
+        0.06749,
+        0.000361
+      ],
+      [
+        0.08249,
+        0.000117
+      ],
+      [
+        0.09749,
+        3.8e-05
+      ],
+      [
+        0.11249,
+        1.2e-05
+      ],
+      [
+        0.12749,
+        4e-06
+      ],
+      [
+        0.14249,
+        1e-06
+      ],
+      [
+        0.15749,
+        0.0
+      ],
+      [
+        0.17249,
+        0.0
+      ],
+      [
+        0.18749,
+        0.0
+      ],
+      [
+        0.20249,
+        0.0
+      ],
+      [
+        0.21749,
+        0.0
+      ],
+      [
+        0.23249,
+        0.0
+      ],
+      [
+        0.24749,
+        0.0
+      ],
+      [
+        0.26249,
+        0.0
+      ],
+      [
+        0.27749,
+        0.0
+      ],
+      [
+        0.29249,
+        0.0
+      ],
+      [
+        0.30749,
+        0.0
+      ],
+      [
+        0.32249,
+        0.0
+      ],
+      [
+        0.33749,
+        0.0
+      ],
+      [
+        0.35249,
+        0.0
+      ],
+      [
+        0.36749,
+        0.0
+      ],
+      [
+        0.38249,
+        0.0
+      ],
+      [
+        0.39749,
+        0.0
+      ],
+      [
+        0.41249,
+        0.0
+      ],
+      [
+        0.42749,
+        0.0
+      ],
+      [
+        0.44249,
+        0.0
+      ],
+      [
+        0.45749,
+        0.0
+      ],
+      [
+        0.47249,
+        0.0
+      ],
+      [
+        0.48749,
+        0.0
+      ],
+      [
+        0.50249,
+        0.0
+      ],
+      [
+        0.51749,
+        0.0
+      ],
+      [
+        0.53249,
+        0.0
+      ],
+      [
+        0.54749,
+        0.0
+      ],
+      [
+        0.56249,
+        0.0
+      ],
+      [
+        0.57749,
+        0.0
+      ],
+      [
+        0.59249,
+        0.0
+      ],
+      [
+        0.60749,
+        0.0
+      ],
+      [
+        0.62249,
+        0.0
+      ],
+      [
+        0.63749,
+        0.0
+      ],
+      [
+        0.65249,
+        0.0
+      ],
+      [
+        0.66749,
+        0.0
+      ],
+      [
+        0.68249,
+        0.0
+      ],
+      [
+        0.69749,
+        0.0
+      ],
+      [
+        0.71249,
+        0.0
+      ],
+      [
+        0.72749,
+        0.0
+      ],
+      [
+        0.74249,
+        0.0
+      ],
+      [
+        0.75749,
+        0.0
+      ],
+      [
+        0.77249,
+        0.0
+      ],
+      [
+        0.78749,
+        0.0
+      ],
+      [
+        0.80249,
+        0.0
+      ],
+      [
+        0.81749,
+        0.0
+      ],
+      [
+        0.83249,
+        0.0
+      ],
+      [
+        0.84749,
+        0.0
+      ],
+      [
+        0.86249,
+        0.0
+      ],
+      [
+        0.87749,
+        0.0
+      ],
+      [
+        0.89249,
+        0.0
+      ],
+      [
+        0.90749,
+        0.0
+      ],
+      [
+        0.92249,
+        0.0
+      ],
+      [
+        0.93749,
+        0.0
+      ],
+      [
+        0.95249,
+        0.0
+      ],
+      [
+        0.96749,
+        0.0
+      ],
+      [
+        0.98249,
+        0.0
+      ],
+      [
+        0.99749,
+        0.0
+      ],
+      [
+        1.01249,
+        0.0
+      ],
+      [
+        1.02749,
+        0.0
+      ],
+      [
+        1.04249,
+        0.0
+      ],
+      [
+        1.05749,
+        0.0
+      ],
+      [
+        1.07249,
+        0.0
+      ],
+      [
+        1.08749,
+        0.0
+      ],
+      [
+        1.10249,
+        0.0
+      ],
+      [
+        1.11749,
+        0.0
+      ],
+      [
+        1.13249,
+        0.0
+      ],
+      [
+        1.14749,
+        0.0
+      ],
+      [
+        1.16249,
+        0.0
+      ],
+      [
+        1.17749,
+        0.0
+      ],
+      [
+        1.19249,
+        0.0
+      ],
+      [
+        1.20749,
+        0.0
+      ],
+      [
+        1.22249,
+        0.0
+      ],
+      [
+        1.23749,
+        0.0
+      ],
+      [
+        1.25249,
+        0.0
+      ],
+      [
+        1.26749,
+        0.0
+      ],
+      [
+        1.28249,
+        0.0
+      ],
+      [
+        1.29749,
+        0.0
+      ],
+      [
+        1.31249,
+        0.0
+      ],
+      [
+        1.32749,
+        0.0
+      ],
+      [
+        1.34249,
+        0.0
+      ],
+      [
+        1.35749,
+        0.0
+      ],
+      [
+        1.37249,
+        0.0
+      ],
+      [
+        1.38749,
+        0.0
+      ],
+      [
+        1.40249,
+        0.0
+      ],
+      [
+        1.41749,
+        0.0
+      ],
+      [
+        1.43249,
+        0.0
+      ],
+      [
+        1.44749,
+        0.0
+      ],
+      [
+        1.46249,
+        0.0
+      ],
+      [
+        1.47749,
+        0.0
+      ],
+      [
+        1.49249,
+        0.0
+      ],
+      [
+        1.50749,
+        0.0
+      ],
+      [
+        1.52249,
+        0.0
+      ],
+      [
+        1.53749,
+        0.0
+      ],
+      [
+        1.55249,
+        0.0
+      ],
+      [
+        1.56749,
+        0.0
+      ],
+      [
+        1.58249,
+        0.0
+      ],
+      [
+        1.59749,
+        0.0
+      ],
+      [
+        1.61249,
+        0.0
+      ],
+      [
+        1.62749,
+        0.0
+      ],
+      [
+        1.64249,
+        0.0
+      ],
+      [
+        1.65749,
+        0.0
+      ],
+      [
+        1.67249,
+        0.0
+      ],
+      [
+        1.68749,
+        0.0
+      ],
+      [
+        1.70249,
+        0.0
+      ],
+      [
+        1.71749,
+        0.0
+      ],
+      [
+        1.73249,
+        0.0
+      ],
+      [
+        1.74749,
+        0.0
+      ],
+      [
+        1.76249,
+        0.0
+      ],
+      [
+        1.77749,
+        0.0
+      ],
+      [
+        1.79249,
+        0.0
+      ],
+      [
+        1.80749,
+        0.0
+      ],
+      [
+        1.82249,
+        0.0
+      ],
+      [
+        1.83749,
+        0.0
+      ],
+      [
+        1.85249,
+        0.0
+      ],
+      [
+        1.86749,
+        0.0
+      ],
+      [
+        1.88249,
+        0.0
+      ],
+      [
+        1.89749,
+        0.0
+      ],
+      [
+        1.91249,
+        0.0
+      ],
+      [
+        1.92749,
+        0.0
+      ],
+      [
+        1.94249,
+        0.0
+      ],
+      [
+        1.95749,
+        0.0
+      ],
+      [
+        1.97249,
+        0.0
+      ],
+      [
+        1.98749,
+        0.0
+      ],
+      [
+        2.00249,
+        0.0
+      ],
+      [
+        2.01749,
+        0.0
+      ],
+      [
+        2.03249,
+        0.0
+      ],
+      [
+        2.04749,
+        0.0
+      ],
+      [
+        2.06249,
+        0.0
+      ],
+      [
+        2.07749,
+        0.0
+      ],
+      [
+        2.09249,
+        0.0
+      ],
+      [
+        2.10749,
+        0.0
+      ],
+      [
+        2.12249,
+        0.0
+      ],
+      [
+        2.13749,
+        0.0
+      ],
+      [
+        2.15249,
+        0.0
+      ],
+      [
+        2.16749,
+        0.0
+      ],
+      [
+        2.18249,
+        0.0
+      ],
+      [
+        2.19749,
+        0.0
+      ],
+      [
+        2.21249,
+        0.0
+      ],
+      [
+        2.22749,
+        0.0
+      ],
+      [
+        2.24249,
+        0.0
+      ],
+      [
+        2.25749,
+        0.0
+      ],
+      [
+        2.27249,
+        0.0
+      ],
+      [
+        2.28749,
+        0.0
+      ],
+      [
+        2.30249,
+        0.0
+      ],
+      [
+        2.31749,
+        0.0
+      ],
+      [
+        2.33249,
+        0.0
+      ],
+      [
+        2.34749,
+        0.0
+      ],
+      [
+        2.36249,
+        0.0
+      ],
+      [
+        2.37749,
+        0.0
+      ],
+      [
+        2.39249,
+        0.0
+      ]
+    ],
+    "sample_rate": 44100,
+    "spectrogram": {
+      "db": [
+        [
+          -8.2,
+          -24.9,
+          -39.6,
+          -52.3,
+          -58.9,
+          -60.6,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9,
+          -60.9
+        ],
+        [
+          -14.2,
+          -39.8,
+          -54.9,
+          -70.1,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -10.8,
+          -51.1,
+          -65.9,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -4.5,
+          -60.9,
+          -73.5,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -0.6,
+          -74.5,
+          -79.5,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          0.0,
+          -69.3,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -2.7,
+          -66.9,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -8.5,
+          -67.7,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -16.6,
+          -70.3,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -32.3,
+          -77.1,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -37.2,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -37.9,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -34.6,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -34.3,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -39.6,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -48.8,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -51.6,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -43.9,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -44.4,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -59.3,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -48.4,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -55.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -51.4,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -58.6,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -53.5,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -55.1,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -56.4,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -57.5,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -58.6,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -60.5,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -61.3,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -62.5,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -63.6,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -64.6,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -65.9,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -67.1,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -68.3,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -69.5,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -70.7,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -71.8,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ],
+        [
+          -73.8,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0,
+          -80.0
+        ]
+      ],
+      "frequencies_hz": [
+        23.15,
+        41.24,
+        63.6,
+        84.9,
+        113.33,
+        130.93,
+        151.27,
+        174.77,
+        201.92,
+        233.29,
+        269.53,
+        311.41,
+        359.78,
+        415.68,
+        480.26,
+        554.86,
+        641.06,
+        740.65,
+        855.72,
+        988.66,
+        1142.25,
+        1319.7,
+        1524.72,
+        1761.58,
+        2035.25,
+        2351.43,
+        2716.73,
+        3138.79,
+        3626.41,
+        4189.78,
+        4840.67,
+        5592.68,
+        6461.52,
+        7465.33,
+        8625.09,
+        9965.02,
+        11513.12,
+        13301.71,
+        15368.17,
+        17755.66,
+        20514.04
+      ],
+      "times_s": [
+        0.0232,
+        0.0464,
+        0.0697,
+        0.0929,
+        0.1161,
+        0.1393,
+        0.1625,
+        0.1858,
+        0.2206,
+        0.2438,
+        0.267,
+        0.2902,
+        0.3135,
+        0.3367,
+        0.3599,
+        0.3947,
+        0.418,
+        0.4412,
+        0.4644,
+        0.4876,
+        0.5108,
+        0.5341,
+        0.5689,
+        0.5921,
+        0.6153,
+        0.6385,
+        0.6618,
+        0.685,
+        0.7082,
+        0.7314,
+        0.7663,
+        0.7895,
+        0.8127,
+        0.8359,
+        0.8591,
+        0.8824,
+        0.9056,
+        0.9404,
+        0.9636,
+        0.9868,
+        1.0101,
+        1.0333,
+        1.0565,
+        1.0797,
+        1.1146,
+        1.1378,
+        1.161,
+        1.1842,
+        1.2074,
+        1.2307,
+        1.2539,
+        1.2771,
+        1.3119,
+        1.3351,
+        1.3584,
+        1.3816,
+        1.4048,
+        1.428,
+        1.4512,
+        1.4861,
+        1.5093,
+        1.5325,
+        1.5557,
+        1.579,
+        1.6022,
+        1.6254,
+        1.6602,
+        1.6834,
+        1.7067,
+        1.7299,
+        1.7531,
+        1.7763,
+        1.7995,
+        1.8228,
+        1.8576,
+        1.8808,
+        1.904,
+        1.9273,
+        1.9505,
+        1.9737,
+        1.9969,
+        2.0317,
+        2.055,
+        2.0782,
+        2.1014,
+        2.1246,
+        2.1478,
+        2.1711,
+        2.2059,
+        2.2291,
+        2.2523,
+        2.2756,
+        2.2988,
+        2.322,
+        2.3452,
+        2.38
+      ]
+    },
+    "spectrum": [
+      [
+        22.0,
+        -7.61
+      ],
+      [
+        44.01,
+        -14.14
+      ],
+      [
+        64.99,
+        -10.83
+      ],
+      [
+        88.02,
+        -4.51
+      ],
+      [
+        109.31,
+        -0.64
+      ],
+      [
+        129.99,
+        0.0
+      ],
+      [
+        148.03,
+        -2.66
+      ],
+      [
+        168.57,
+        -8.44
+      ],
+      [
+        191.97,
+        -16.61
+      ],
+      [
+        218.61,
+        -25.26
+      ],
+      [
+        238.4,
+        -32.17
+      ],
+      [
+        259.98,
+        -37.08
+      ],
+      [
+        283.51,
+        -39.93
+      ],
+      [
+        296.06,
+        -39.89
+      ],
+      [
+        322.85,
+        -37.94
+      ],
+      [
+        337.15,
+        -35.9
+      ],
+      [
+        367.66,
+        -34.59
+      ],
+      [
+        383.94,
+        -34.31
+      ],
+      [
+        400.94,
+        -35.13
+      ],
+      [
+        437.23,
+        -36.96
+      ],
+      [
+        456.59,
+        -39.58
+      ],
+      [
+        476.8,
+        -42.64
+      ],
+      [
+        497.91,
+        -45.81
+      ],
+      [
+        519.95,
+        -48.81
+      ],
+      [
+        542.97,
+        -51.48
+      ],
+      [
+        567.01,
+        -53.8
+      ],
+      [
+        592.12,
+        -55.72
+      ],
+      [
+        618.33,
+        -57.61
+      ],
+      [
+        645.71,
+        -56.72
+      ],
+      [
+        674.3,
+        -51.58
+      ],
+      [
+        704.15,
+        -48.66
+      ],
+      [
+        735.33,
+        -46.21
+      ],
+      [
+        767.88,
+        -43.92
+      ],
+      [
+        801.88,
+        -44.37
+      ],
+      [
+        837.38,
+        -48.09
+      ],
+      [
+        874.46,
+        -50.84
+      ],
+      [
+        913.17,
+        -56.6
+      ],
+      [
+        953.6,
+        -61.78
+      ],
+      [
+        995.82,
+        -65.74
+      ],
+      [
+        1039.91,
+        -60.28
+      ],
+      [
+        1085.95,
+        -53.61
+      ],
+      [
+        1134.03,
+        -49.2
+      ],
+      [
+        1184.24,
+        -48.45
+      ],
+      [
+        1236.67,
+        -52.33
+      ],
+      [
+        1291.42,
+        -57.99
+      ],
+      [
+        1348.59,
+        -66.91
+      ],
+      [
+        1408.3,
+        -67.32
+      ],
+      [
+        1470.65,
+        -56.63
+      ],
+      [
+        1535.76,
+        -51.4
+      ],
+      [
+        1603.76,
+        -51.7
+      ],
+      [
+        1674.76,
+        -61.06
+      ],
+      [
+        1748.91,
+        -70.99
+      ],
+      [
+        1826.34,
+        -61.77
+      ],
+      [
+        1907.2,
+        -53.5
+      ],
+      [
+        1991.64,
+        -53.8
+      ],
+      [
+        2079.82,
+        -63.36
+      ],
+      [
+        2171.9,
+        -66.54
+      ],
+      [
+        2268.06,
+        -55.88
+      ],
+      [
+        2368.47,
+        -55.08
+      ],
+      [
+        2473.33,
+        -64.95
+      ],
+      [
+        2582.84,
+        -64.61
+      ],
+      [
+        2697.19,
+        -56.38
+      ],
+      [
+        2816.6,
+        -57.9
+      ],
+      [
+        2941.31,
+        -69.25
+      ],
+      [
+        3071.53,
+        -57.55
+      ],
+      [
+        3207.52,
+        -58.93
+      ],
+      [
+        3349.53,
+        -67.36
+      ],
+      [
+        3497.82,
+        -58.64
+      ],
+      [
+        3652.68,
+        -64.66
+      ],
+      [
+        3814.4,
+        -59.65
+      ],
+      [
+        3983.28,
+        -60.8
+      ],
+      [
+        4159.63,
+        -61.59
+      ],
+      [
+        4343.8,
+        -60.53
+      ],
+      [
+        4536.11,
+        -62.38
+      ],
+      [
+        4736.94,
+        -61.27
+      ],
+      [
+        4946.67,
+        -61.97
+      ],
+      [
+        5165.67,
+        -61.9
+      ],
+      [
+        5394.38,
+        -62.49
+      ],
+      [
+        5633.21,
+        -67.97
+      ],
+      [
+        5882.61,
+        -63.06
+      ],
+      [
+        6143.06,
+        -63.63
+      ],
+      [
+        6415.03,
+        -68.0
+      ],
+      [
+        6699.05,
+        -64.17
+      ],
+      [
+        6995.64,
+        -64.65
+      ],
+      [
+        7305.37,
+        -65.08
+      ],
+      [
+        7628.8,
+        -65.48
+      ],
+      [
+        7966.56,
+        -66.35
+      ],
+      [
+        8319.27,
+        -65.88
+      ],
+      [
+        8687.59,
+        -66.29
+      ],
+      [
+        9072.23,
+        -66.69
+      ],
+      [
+        9473.89,
+        -67.06
+      ],
+      [
+        9893.33,
+        -67.4
+      ],
+      [
+        10331.35,
+        -68.01
+      ],
+      [
+        10788.76,
+        -68.33
+      ],
+      [
+        11266.42,
+        -68.66
+      ],
+      [
+        11765.22,
+        -68.96
+      ],
+      [
+        12286.11,
+        -69.24
+      ],
+      [
+        12830.07,
+        -69.76
+      ],
+      [
+        13398.1,
+        -70.02
+      ],
+      [
+        13991.29,
+        -70.47
+      ],
+      [
+        14610.73,
+        -70.67
+      ],
+      [
+        15257.61,
+        -71.03
+      ],
+      [
+        15933.12,
+        -71.39
+      ],
+      [
+        16638.54,
+        -71.59
+      ],
+      [
+        17375.19,
+        -71.97
+      ],
+      [
+        18144.45,
+        -72.37
+      ],
+      [
+        18947.78,
+        -72.96
+      ],
+      [
+        19786.67,
+        -73.8
+      ],
+      [
+        20662.7,
+        -75.7
+      ],
+      [
+        21577.51,
+        -77.45
+      ]
+    ],
+    "waveform": [
+      [
+        -0.244915,
+        0.39227
+      ],
+      [
+        -0.046134,
+        0.01298
+      ],
+      [
+        -0.005301,
+        -0.001782
+      ],
+      [
+        -0.001779,
+        -0.000575
+      ],
+      [
+        -0.000574,
+        -0.000186
+      ],
+      [
+        -0.000185,
+        -6e-05
+      ],
+      [
+        -6e-05,
+        -1.9e-05
+      ],
+      [
+        -1.9e-05,
+        -6e-06
+      ],
+      [
+        -6e-06,
+        -2e-06
+      ],
+      [
+        -2e-06,
+        -1e-06
+      ],
+      [
+        -1e-06,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0
+      ]
+    ]
+  }
+}

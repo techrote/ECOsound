@@ -1,0 +1,63 @@
+{
+  "audio_url": "/archive/reels/five-minute.wav",
+  "segments": [
+    {
+      "duration_s": 2.4,
+      "id": "eco-baa358b761c7",
+      "name": "Amber Lung",
+      "start_s": 0.0
+    },
+    {
+      "duration_s": 2.4,
+      "id": "eco-5608c889394a",
+      "name": "Obsidian Echo",
+      "start_s": 3.0
+    },
+    {
+      "duration_s": 2.4,
+      "id": "eco-740047365f9b",
+      "name": "Opal Reed",
+      "start_s": 6.0
+    },
+    {
+      "duration_s": 2.4,
+      "id": "eco-018eb60e7ca0",
+      "name": "Static Cicada",
+      "start_s": 9.0
+    },
+    {
+      "duration_s": 2.4,
+      "id": "eco-46c73cdb4d9f",
+      "name": "Basalt Knuckle",
+      "start_s": 12.0
+    },
+    {
+      "duration_s": 2.4,
+      "id": "eco-ba2fd102664a",
+      "name": "Copper Choir",
+      "start_s": 15.0
+    },
+    {
+      "duration_s": 2.4,
+      "id": "eco-0a216199c56a",
+      "name": "Static Vessel",
+      "start_s": 18.0
+    },
+    {
+      "duration_s": 2.4,
+      "id": "eco-97d46e309e73",
+      "name": "Crystal Knuckle",
+      "start_s": 21.0
+    }
+  ],
+  "wav": {
+    "dither": "none",
+    "duration_s": 24.0,
+    "float64_sha256": "70b5fa787981ef3451aae211dd7109d78329872097060b00c14f3cf2be73b456",
+    "format": "PCM_S16LE",
+    "frames": 1058400,
+    "normalization": "none",
+    "sample_rate": 44100,
+    "sha256": "dcffdb4a81fbf7189a40815034065e1680a094bab1cab69746dd4c876b262493"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "gain": 0.55,
+  "nodes": [
+    {
+      "inputs": [],
+      "op": "hold",
+      "params": {
+        "rate": 72.0,
+        "seed_offset": 0,
+        "smooth": 0.15
+      }
+    },
+    {
+      "inputs": [
+        0
+      ],
+      "op": "sine",
+      "params": {
+        "detune": 0.0,
+        "fm": 2.1,
+        "phase": 0.0,
+        "ratio": 1.0
+      }
+    },
+    {
+      "inputs": [],
+      "op": "lfo",
+      "params": {
+        "phase": 0.0,
+        "rate": 2.7
+      }
+    },
+    {
+      "inputs": [
+        1,
+        2
+      ],
+      "op": "delay",
+      "params": {
+        "depth": 0.003,
+        "mix": 0.5,
+        "time": 0.047
+      }
+    },
+    {
+      "inputs": [],
+      "op": "env",
+      "params": {
+        "attack": 0.01,
+        "curve": 1.0,
+        "decay": 0.16,
+        "release": 0.2,
+        "sustain": 0.6
+      }
+    },
+    {
+      "inputs": [
+        3,
+        4
+      ],
+      "op": "mul",
+      "params": {
+        "bias": 0.0,
+        "depth": 1.0
+      }
+    }
+  ],
+  "output": 5,
+  "schema": "ecosound.genome.v1",
+  "seed": 73
+}

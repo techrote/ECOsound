@@ -1,0 +1,54 @@
+{
+  "rejections": [],
+  "selected": [
+    "4c34cbe5db48-0000107",
+    "4c34cbe5db48-0000057",
+    "4c34cbe5db48-0000076",
+    "4c34cbe5db48-0000036",
+    "4c34cbe5db48-0000095",
+    "4c34cbe5db48-0000047",
+    "4c34cbe5db48-0000061",
+    "4c34cbe5db48-0000086"
+  ],
+  "summary": {
+    "active_node_range": [
+      3,
+      13
+    ],
+    "audition_rejections": 0,
+    "campaign_count": 1,
+    "candidate_pool": 25,
+    "descriptor_ranges": {
+      "brightness": [
+        0.10605472989829308,
+        0.8349531747254636
+      ],
+      "evolution": [
+        0.07211967414639686,
+        0.8993070796568614
+      ],
+      "harmonicity": [
+        0.0,
+        0.999969648736986
+      ],
+      "impulsiveness": [
+        0.10591778281116526,
+        0.9806732362825901
+      ],
+      "noise": [
+        0.000650547452124797,
+        0.2272182736936726
+      ]
+    },
+    "evaluations": 128,
+    "human_listened": false,
+    "instrument_count": 8,
+    "max_generation": 2,
+    "min_generation": 1,
+    "oversample": 2,
+    "qualification": "Every preview and six phrase notes passed automated acoustic viability.",
+    "requested_count": 8,
+    "sample_rate": 44100,
+    "unique_topologies": 8
+  }
+}
