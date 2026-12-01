@@ -1,0 +1,71 @@
+name: ECOSOUND qualification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecosound-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualification:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    env:
+      ECOSOUND_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      ECOSOUND_NO_PAUSE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact candidate source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.ECOSOUND_SOURCE_SHA }}
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements-qualified.txt
+      - name: Install the qualified numerical environment
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-qualified.txt
+          python -m pip install --no-deps .
+      - name: Run all automated tests
+        run: python -m unittest discover -s tests -v
+      - name: Reproduce fresh campaigns across worker counts
+        run: python scripts/ci_smoke.py --output dist/qualification/campaign-smoke.json
+      - name: Verify the delivered archive and representative renders
+        run: python -m ecosound verify --archive archive --rerender 8 --tolerant --output dist/qualification/archive-verification.json
+      - name: Build the source-bound owner package
+        run: python scripts/package_owner.py --source-sha "$ECOSOUND_SOURCE_SHA" --output "dist/ECOSOUND-$ECOSOUND_SOURCE_SHA-owner.zip"
+      - name: Download wheels for an isolated first-launch rehearsal
+        run: |
+          python -m pip download --only-binary=:all: --no-deps -r requirements-qualified.txt --dest "$RUNNER_TEMP/ecosound-wheels"
+      - name: Exercise the actual extracted owner launcher
+        run: python scripts/smoke_owner_package.py "dist/ECOSOUND-$ECOSOUND_SOURCE_SHA-owner.zip" --source-sha "$ECOSOUND_SOURCE_SHA" --wheelhouse "$RUNNER_TEMP/ecosound-wheels" --output dist/qualification/owner-smoke.json
+      - name: Retain the package and qualification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ECOSOUND-${{ matrix.os }}-py${{ matrix.python }}-${{ env.ECOSOUND_SOURCE_SHA }}
+          path: dist/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0

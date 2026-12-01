@@ -10,7 +10,7 @@ raw measurements, normalized search coordinates and human judgements separate.
 from ecosound.analysis import analyze, compact_visuals
 
 report = analyze(samples, sample_rate)
-assert report["schema_version"] == "ecosound.analysis.v1"
+assert report["schema_version"] == "ecosound.analysis.v2"
 metrics = report["metrics"]
 coordinates = report["descriptors"]
 visuals = compact_visuals(samples, sample_rate, points=160)
@@ -39,11 +39,17 @@ inside spectral analysis only, so a quieter version of the same waveform has
 the same spectral shape.
 
 Frames use a symmetric Hann window, a power-of-two FFT at least 46.4 ms long
-(bounded to 256–4,096 samples), a quarter-window hop, and right padding to cover
-the final partial frame. Inactive frames are excluded from spectral averages.
-Their normalized RMS must exceed both `1e-5` and one thousandth of the loudest
-frame's RMS to count as active. Spectral frame means are weighted by frame
-energy. These conventions are recorded in the report's `method` field.
+(bounded to 256–4,096 samples), and a quarter-window hop. The first frame is
+centred on original sample zero. Half a window of zero padding is added at both
+boundaries; frame centres remain original sample positions and never extend
+past the render. Spectrogram timestamps identify these centres.
+
+Frame RMS is computed from the **windowed** samples, normalized by Hann-window
+energy. Inactive frames are excluded from spectral averages: normalized RMS
+must exceed both `1e-5` and one thousandth of the loudest frame's RMS. Spectral
+frame means are weighted by this windowed energy, so a transient at a Hann zero
+cannot receive full weight while contributing almost no FFT energy. These
+conventions are recorded in the report's `method` field.
 
 | Measurement | Definition and interpretation |
 | --- | --- |
@@ -117,9 +123,11 @@ Analysis rejects a candidate when any of these conditions holds:
 
 This is one layer of technical qualification. A post-limiter waveform can
 conceal an unstable or excessive internal signal. The evolution evaluator
-therefore also examines the renderer's **pre-guard** peak/DC and guard-action
-diagnostics. Do not treat post-output boundedness as proof that every internal
-node was healthy.
+records pre-guard peak/DC and guard-action diagnostics and penalizes internal
+node guarding. Its current quality formula does **not** directly penalize
+output-limiter occupancy or raw DC, and aggregated levels average the probes.
+Inspect individual probe diagnostics when worst-case headroom matters. Do not
+treat post-output boundedness as proof that every internal node was healthy.
 
 The analysis does not currently measure perceptual loudness, clipping
 audibility, pitch tracking accuracy, alias-free nonlinear synthesis, listening
@@ -134,7 +142,8 @@ HTTP server; browser `file:` URLs are not the supported launch path.
 
 The archive is loaded from `/archive/index.json`. Every waveform, spectrum,
 spectrogram, coordinate and statistic comes from that data. Empty or missing
-archives display an explicit empty state. No demonstration data is substituted.
+archives display an explicit empty state. No demonstration data is substituted. Source-campaign evaluation counts stay
+separate from instruments created interactively in the local workspace.
 
 The laboratory provides:
 
@@ -144,7 +153,10 @@ The laboratory provides:
 - Deterministic custom offline render controls for pitch, duration and velocity.
 - Graph inspection, acoustic measurements, complete recorded ancestry with
   parent links and ancestor genomes, and JSON download/copy.
-- Local mutation, compatible breeding, bounded campaign launch and progress.
+- Local mutation and compatible breeding with a parent/offspring comparison
+  tray, explicit audition buttons, descriptor changes, and rejection details.
+- Bounded campaign launch, live niche-map overlays, reconnect monitoring and
+  a stop control that preserves the campaign checkpoint.
 - Keyboard-accessible cards and map navigation, tab controls, labelled form
   inputs, responsive layouts and a reduced-motion mode.
 
@@ -174,7 +186,33 @@ noise's broader/flatter spectrum and lower periodicity; level invariance;
 exponential decay versus sustained energy; frequency-sweep motion; silence,
 DC, clipping, nonfinite and enormous amplitudes; short inputs; malformed
 configuration; repeat equality; input immutability; and honest bounded visual
-summaries. These checks verify defined measurements, not listening quality.
+summaries. Boundary-impulse regressions check that impulses at the beginning,
+interior and final sample remain broad and spectrally flat; centred-spectrogram
+timestamps must begin at zero and remain inside the render. The steady-sine
+reference spans four seconds and keeps a strict 5-Hz centroid tolerance, so the
+finite onset/offset transients do not dominate its steady-state assertion.
+These 14 checks verify defined measurements, not listening quality.
+
+## Analysis v2 correction and provenance
+
+The initial v1 analyzer placed the first Hann window at sample zero. Its zero
+coefficient could erase an onset impulse and classify it as dark and tonal. A
+second issue gave unwindowed frame energy voting weight even when the Hann
+window suppressed that frame's signal. Version 2 centres boundary windows and
+weights only the energy reaching their FFT.
+
+For a 0.5-amplitude impulse in 8,000 samples at 16 kHz, the corrected centroids
+for positions 0, 1, 100, 4,000 and 7,999 span approximately 4,007.16–4,007.63 Hz;
+power flatness exceeds 0.9998. The historical v1 onset result was approximately
+15.79 Hz with flatness near zero. The expected ideal centroid is near one
+quarter of the sample rate because a single impulse has equal-magnitude bins.
+The small positive offset reflects the omitted DC bin and finite windowing.
+
+This changes search coordinates, so old and new runs must not be merged as if
+measured by the same analyzer. Campaign provenance binds scientific source
+hashes, and a source mismatch blocks silent resume. Earlier evidence remains
+historical; final qualification uses v2. The reproducible boundary-reference
+record is `evidence/analysis-onset-regression-v2.json`.
 
 [centroid]: https://librosa.org/doc/0.10.2/generated/librosa.feature.spectral_centroid.html
 [flatness]: https://librosa.org/doc/0.10.2/generated/librosa.feature.spectral_flatness.html
