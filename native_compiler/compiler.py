@@ -24,7 +24,8 @@ def json_bytes(obj):
 
 def literal(x):
     # Only values validated by the reference genome schema can reach C.
-    return repr(float(x))
+    value = repr(float(x))
+    return f"({value})" if value.startswith("-") else value
 
 def compile_genome(genome, sample_rate=44100):
     if isinstance(sample_rate, bool) or not isinstance(sample_rate, int) or not 8000 <= sample_rate <= 96000:

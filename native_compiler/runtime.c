@@ -80,7 +80,8 @@ static double allpass_sample(double *xbuf,double *ybuf,size_t len,uint64_t i,dou
 }
 static double impulse(EcoNode *n,uint64_t i,double rate,unsigned width){
     if(i==n->next){n->last=i;n->event++;
-        n->next=rate==0?UINT64_MAX:(uint64_t)nearbyint((double)n->event*(1/rate)*ECO_SR);}
+        double next=rate==0?INFINITY:nearbyint((double)n->event*(1/rate)*ECO_SR);
+        n->next=isfinite(next)&&next<(double)ECO_MAX_FRAMES?(uint64_t)next:UINT64_MAX;}
     return i-n->last<width?1/sqrt((double)width):0;
 }
 static double chaos(EcoNode *n,double t,double rate,double r){

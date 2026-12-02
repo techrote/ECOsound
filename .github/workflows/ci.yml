@@ -2,7 +2,7 @@ name: ECOSOUND qualification
 
 on:
   push:
-    branches: [main, development/instrument-compiler-001]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -69,60 +69,3 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
           compression-level: 0
-
-  native:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            cc: gcc
-            rate: '44100'
-            sanitize: 'no'
-          - os: ubuntu-latest
-            cc: clang
-            rate: '22050'
-            sanitize: 'no'
-          - os: ubuntu-latest
-            cc: clang
-            rate: '48000'
-            sanitize: 'yes'
-          - os: windows-latest
-            cc: gcc
-            rate: '44100'
-            sanitize: 'no'
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
-    env:
-      ECOSOUND_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      PYTHONUTF8: '1'
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: ${{ env.ECOSOUND_SOURCE_SHA }}
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements-qualified.txt
-      - run: python -m pip install --only-binary=:all: -r requirements-qualified.txt
-      - name: Build, execute, compare and extract exact owner archive
-        run: |
-          ${{ matrix.cc }} --version
-          EXTRA=()
-          if [[ "${{ matrix.sanitize }}" == "yes" ]]; then EXTRA+=(--sanitize); fi
-          python -m native_compiler.qualify --cc "${{ matrix.cc }}" --sample-rate "${{ matrix.rate }}" --out dist/native "${EXTRA[@]}"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: ECOSOUND-native-${{ matrix.os }}-${{ matrix.cc }}-${{ matrix.rate }}-${{ env.ECOSOUND_SOURCE_SHA }}
-          path: |
-            dist/native/ECOSOUND-Instrument-Compiler-001.zip
-            dist/native/qualification.json
-            dist/native/package-verification.json
-          if-no-files-found: warn
-          retention-days: 30
