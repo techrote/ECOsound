@@ -1,0 +1,3 @@
+# Component notice
+
+Source: ECOsound repository https://github.com/techrote/ECOsound, pinned GENESIS revision 13a386710aa828759f0e0942ec7f586ad036651a. Original genome ancestry and source IDs are retained. This candidate does not establish a new redistribution licence. Consult the repository owner for licensing; generated instruments and source retain the original project provenance. Python reference dependencies are NumPy and SciPy, not included as wheels. Native executables depend on the platform C runtime and math library; compiler/version recorded in qualification.json. No third-party DSP source is vendored. 
