@@ -2,7 +2,7 @@ name: ECOSOUND qualification
 
 on:
   push:
-    branches: [main]
+    branches: [main, development/instrument-compiler-001]
   pull_request:
   workflow_dispatch:
 
@@ -75,10 +75,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: ubuntu-latest, cc: gcc, rate: 44100, flags: ''}
-          - {os: ubuntu-latest, cc: clang, rate: 22050, flags: ''}
-          - {os: ubuntu-latest, cc: clang, rate: 48000, flags: '--sanitize'}
-          - {os: windows-latest, cc: gcc, rate: 44100, flags: ''}
+          - os: ubuntu-latest
+            cc: gcc
+            rate: '44100'
+            sanitize: 'no'
+          - os: ubuntu-latest
+            cc: clang
+            rate: '22050'
+            sanitize: 'no'
+          - os: ubuntu-latest
+            cc: clang
+            rate: '48000'
+            sanitize: 'yes'
+          - os: windows-latest
+            cc: gcc
+            rate: '44100'
+            sanitize: 'no'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     env:
@@ -101,7 +113,9 @@ jobs:
       - name: Build, execute, compare and extract exact owner archive
         run: |
           ${{ matrix.cc }} --version
-          python -m native_compiler.qualify --cc "${{ matrix.cc }}" --sample-rate "${{ matrix.rate }}" --out dist/native ${{ matrix.flags }}
+          EXTRA=()
+          if [[ "${{ matrix.sanitize }}" == "yes" ]]; then EXTRA+=(--sanitize); fi
+          python -m native_compiler.qualify --cc "${{ matrix.cc }}" --sample-rate "${{ matrix.rate }}" --out dist/native "${EXTRA[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
