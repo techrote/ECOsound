@@ -162,14 +162,17 @@ def build(args):
             json_file(dest/"manifest.json",manifest)
             name_record=ROOT/"archive/instruments"/g.name
             shutil.copyfile(name_record,dest/"lineage.json")
+            record=json.loads(name_record.read_text(encoding="utf-8"))
+            lib.with_suffix(".txt").write_text(record["name"]+"\n",encoding="utf-8")
             report["rows"].append(row)
             print(rate,g.stem,contract,flush=True)
     # Optional native Windows studio. GUI/device playback is not qualified by
     # headless extraction; --self-test executes all bank DLLs without a device.
     studio=HERE/"studio_win.c"
     if os.name=="nt" and studio.is_file():
-        command([args.cc,*flags,studio,"-mwindows","-lwinmm","-lcomctl32","-lgdi32","-o",bundle/"ECOsound-Studio.exe"])
+        command([args.cc,*flags,studio,"-mwindows","-lwinmm","-lcomctl32","-lgdi32","-lshell32","-o",bundle/"ECOsound-Studio.exe"])
         shutil.copyfile(studio,bundle/studio.name)
+        shutil.copyfile(HERE/"STUDIO.md",bundle/"STUDIO.md")
         report["studio_build"]="PASS"
     else:report["studio_build"]="NOT_RUN"
     report["device_playback"]="NOT_RUN"
