@@ -27,7 +27,14 @@ def literal(x):
     value = repr(float(x))
     return f"({value})" if value.startswith("-") else value
 
-def compile_genome(genome, sample_rate=44100):
+def compile_genome(genome, sample_rate=44100, *, stochastic_seed=None):
+    if stochastic_seed is not None and (isinstance(stochastic_seed, bool) or
+            not isinstance(stochastic_seed, int) or not 0 <= stochastic_seed < 2**63):
+        raise CompileError("stochastic_seed must be None or integer 0..2**63-1")
+    rng_nodes = {}
+    np = None
+    if stochastic_seed is not None:
+        import numpy as np
     if isinstance(sample_rate, bool) or not isinstance(sample_rate, int) or not 8000 <= sample_rate <= 96000:
         raise CompileError("sample_rate must be integer 8000..96000")
     g = normalize_genome(genome)
@@ -37,7 +44,7 @@ def compile_genome(genome, sample_rate=44100):
     for i in active:
         node = g["nodes"][i]
         op, p, inputs = node["op"], node["params"], node["inputs"]
-        if op in DEFERRED:
+        if op in DEFERRED and stochastic_seed is None:
             raise CompileError(f"node {i} {op}: {DEFERRED[op]}")
         if op == "triangle" and inputs and p["fm"] != 0:
             raise CompileError(f"node {i} triangle: reference selects harmonics from whole-note maximum modulation")
@@ -54,7 +61,26 @@ def compile_genome(genome, sample_rate=44100):
             ring_bytes += cap*8
             state.append({"buffer":name,"samples":cap})
             return "s->"+name
-        if op in ("sine","triangle","saw","pulse","fm"):
+        if op in ("noise", "hold"):
+            # Exact initial state from NumPy SeedSequence at compilation. The
+            # standalone runtime implements the PCG64 recurrence in portable C11.
+            rng = np.random.PCG64(np.random.SeedSequence([g["seed"], stochastic_seed, i, int(p["seed_offset"])]))
+            seed_state = rng.state["state"]
+            mask = (1 << 64) - 1
+            for field, val in (("rng_lo", seed_state["state"] & mask),
+                               ("rng_hi", seed_state["state"] >> 64),
+                               ("rng_inc_lo", seed_state["inc"] & mask),
+                               ("rng_inc_hi", seed_state["inc"] >> 64)):
+                init.append(f"    {pre}{field}=UINT64_C(0x{val:016x});")
+            rng_nodes[i] = {"state": f"{seed_state['state']:032x}", "increment": f"{seed_state['inc']:032x}"}
+            if op == "noise":
+                expr=f"pcg_noise({n},{get('color')})"
+            else:
+                init.append(f"    {pre}hold=pcg_uniform({n});")
+                if p["smooth"] > 0:
+                    init.append(f"    {pre}a1=exp(-2*ECO_PI*{get('rate')}/(fmax({get('smooth')},0.001)*3*ECO_SR));{pre}c0=1-{pre}a1;")
+                expr=f"pcg_hold({n},t,{get('rate')},{int(p['smooth']>0)})"
+        elif op in ("sine","triangle","saw","pulse","fm"):
             moving = int(bool(inputs) and (p.get("index",p.get("fm",0)) != 0))
             depth = get("index") if op=="fm" else get("fm")
             detune = "1.0" if op=="fm" else f"pow(2.0,{get('detune')}/1200)"
@@ -129,12 +155,22 @@ def compile_genome(genome, sample_rate=44100):
         "nodes":nodes,"output":g["output"],"gain":g["gain"],
         "controls":{"pitch_hz":[16,8000],"velocity":[0,1],"gate":"seconds or note_off"},
         "ring_bytes":ring_bytes,"backend":"C11 float64, no fast math"}
+    if stochastic_seed is not None:
+        ir["stochastic"]={"algorithm":"NumPy PCG64 XSL RR 128/64",
+            "render_seed":stochastic_seed,"numpy_version":np.__version__,
+            "initial_states":rng_nodes,
+            "contract":"fixed render seed at compile time; exact per-note reset"}
     replacements={"SR":str(sample_rate),"NODES":str(len(g["nodes"])),"ID":ir["genome_id"],
                   "RINGS":"\n".join(rings),"INIT":"\n".join(init),"TICK":"\n".join(tick),
                   "OUTPUT":str(g["output"]),"GAIN":literal(g["gain"])}
     source=TEMPLATE.read_text(encoding="utf-8")
     for key,val in replacements.items():
         source=source.replace("@"+key+"@",val)
+    if rng_nodes:
+        source=source.replace("uint64_t last,next,event;",
+            "uint64_t last,next,event,rng_lo,rng_hi,rng_inc_lo,rng_inc_hi;")
+        helper=Path(__file__).with_name("pcg64.c").read_text(encoding="utf-8")
+        source=source.replace("size_t eco_state_size(void)",helper+"\nsize_t eco_state_size(void)")
     manifest={"schema":"ecosound.native.instrument.v1","version":VERSION,"source_repository":"https://github.com/techrote/ECOsound",
               "semantics_revision":FOUNDATION,"genome_id":ir["genome_id"],"ir_sha256":digest(json_bytes(ir)),
               "generated_source_sha256":digest(source.encode()),"backend":ir["backend"],"sample_rate":sample_rate,
@@ -144,11 +180,19 @@ def compile_genome(genome, sample_rate=44100):
                  "finite render uses start/end fades; indefinite streaming has no end fade",
                  "no parameter mutation except note initialization and note-off; no polyphony"],
               "compiler_sha256":digest(Path(__file__).read_bytes()),"template_sha256":digest(TEMPLATE.read_bytes())}
+    if stochastic_seed is not None:
+        manifest["version"]="ecosound-native-0.2-pcg64"
+        manifest["profile"]="DESKTOP-F64-PCG64-COMPILE-SEED"
+        manifest["stochastic"]=ir["stochastic"]
+        manifest["restrictions"].remove("noise and hold unsupported")
+        manifest["restrictions"].append("stochastic render seed fixed at compile time; identical seed on each note")
+        if rng_nodes:
+            manifest["pcg64_source_sha256"]=digest(Path(__file__).with_name("pcg64.c").read_bytes())
     return g,ir,source,manifest
 
-def export(genome_path, output, sample_rate=44100):
+def export(genome_path, output, sample_rate=44100, *, stochastic_seed=None):
     original=Path(genome_path).read_bytes()
-    g,ir,source,manifest=compile_genome(json.loads(original),sample_rate)
+    g,ir,source,manifest=compile_genome(json.loads(original),sample_rate,stochastic_seed=stochastic_seed)
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     manifest["input_sha256"]=digest(original)
     for name,data in {"genome.json":original,"ir.json":json_bytes(ir),"instrument.c":source.encode(),
@@ -162,12 +206,13 @@ def main():
     parser.add_argument("--out",type=Path)
     parser.add_argument("--sample-rate",type=int,default=44100)
     parser.add_argument("--support",action="store_true")
+    parser.add_argument("--stochastic-seed",type=int,help="opt in to fixed compile-time NumPy PCG64 seed")
     a=parser.parse_args()
     if a.support:
         print(json.dumps({op:DEFERRED.get(op,"unmodulated only" if op=="triangle" else "implemented; qualification separate") for op in NODE_SPECS},indent=2))
         return
     if a.genome is None or a.out is None:parser.error("genome and --out required")
-    try:print(json.dumps(export(a.genome,a.out,a.sample_rate),indent=2))
+    try:print(json.dumps(export(a.genome,a.out,a.sample_rate,stochastic_seed=a.stochastic_seed),indent=2))
     except (ValueError,OSError) as exc:parser.exit(2,f"compile rejected: {exc}\n")
 
 if __name__=="__main__":
