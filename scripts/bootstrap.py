@@ -123,6 +123,20 @@ def ensure_runtime():
     return executable, status
 
 
+def launch_server(executable, command):
+    # POSIX exec preserves the launcher process identity. Windows' CRT execve
+    # does not reliably quote argv paths with spaces and may exit before the
+    # child returns. CreateProcess via subprocess performs Windows argument
+    # quoting and waits for the actual server status.
+    if sys.platform == "win32":
+        try:
+            return subprocess.run(command, cwd=ROOT, env=clean_env()).returncode
+        except KeyboardInterrupt:
+            return 130
+    os.execve(str(executable), command, clean_env())
+    raise AssertionError("POSIX execve unexpectedly returned")
+
+
 def main(argv=None):
     options = argparse.ArgumentParser(add_help=False)
     options.add_argument("--verify-package", action="store_true")
@@ -151,7 +165,7 @@ def main(argv=None):
         command = [str(executable), "-m", "ecosound", "serve", "--archive", str(ROOT / "archive"),
                    "--workspace", str(ROOT / ".ecosound-local"), *forward]
         sys.stdout.flush()
-        os.execve(str(executable), command, clean_env())
+        return launch_server(executable, command)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         print(f"ECOSOUND: {exc}", file=sys.stderr)
         return 2
