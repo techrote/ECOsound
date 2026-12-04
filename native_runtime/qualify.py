@@ -135,14 +135,24 @@ def build(args):
             "host":platform.platform(),"compiler":command([args.cc,"--version"]).splitlines()[0],
             "sanitizers":args.sanitize,"rows":[]}
     flags=["-std=c11","-O2","-ffp-contract=off","-fno-fast-math","-Wall","-Wextra"]
-    genomes=sorted((ROOT/"archive/genomes").glob("*.json"))
-    assert len(genomes)==8
+    original=sorted((ROOT/"archive/genomes").glob("*.json"))
+    assert len(original)==8
+    genomes=[(g.stem,g,ROOT/"archive/instruments"/g.name) for g in original]
+    if args.discovery_dir:
+        from native_runtime.population import load_population,verify_at_rate
+        discovered,discovery_report=load_population(args.discovery_dir)
+        genomes.extend(discovered)
+        json_file(bundle/"discovery.json",discovery_report)
+    count_expected=2*len(genomes)
+    assert len({stem for stem,_,_ in genomes})==len(genomes)
+    report["instrument_count"]=len(genomes)
+    report["discovered_count"]=len(genomes)-8
     for rate in (44100,48000):
         bank=bundle/"bank"/str(rate);bank.mkdir(parents=True)
-        for g in genomes:
-            dest=bundle/"exports"/str(rate)/g.stem;dest.mkdir(parents=True)
+        for stem,g,name_record in genomes:
+            dest=bundle/"exports"/str(rate)/stem;dest.mkdir(parents=True)
             meta=export(g,dest,rate)
-            lib=bank/(g.stem+LIB)
+            lib=bank/(stem+LIB)
             cmd=[args.cc,*flags,"-DER_SHARED","-shared"]
             if os.name!="nt":cmd.append("-fPIC")
             command([*cmd,"-I",dest,HERE/"runtime.c","-lm","-o",lib])
@@ -151,21 +161,24 @@ def build(args):
                 sanitizer=["-g","-fsanitize=address,undefined","-fno-omit-frame-pointer"] if args.sanitize else []
                 command([args.cc,*flags,*sanitizer,"-I",dest,HERE/"contract.c","-lm","-o",exe])
                 contract=command([exe]).strip()
-            wav=bundle/"auditions"/str(rate)/(g.stem+".wav");wav.parent.mkdir(parents=True,exist_ok=True)
+            wav=bundle/"auditions"/str(rate)/(stem+".wav");wav.parent.mkdir(parents=True,exist_ok=True)
             row=json.loads(command([sys.executable,HERE/"qualify.py","--probe",lib,"--wav",wav]))
             assert row["genome_id"]==meta["genome_id"] and row["sample_rate"]==rate
-            row.update({"instrument":g.stem,"contract":contract,"library_sha256":sha(lib),
+            row.update({"instrument":stem,"contract":contract,"library_sha256":sha(lib),
                         "native_state_bytes":row["state_bytes"],"library_bytes":lib.stat().st_size})
             manifest=json.loads((dest/"manifest.json").read_text(encoding="utf-8"))
             manifest["performance_runtime"]={"abi":1,"library":lib.relative_to(bundle).as_posix(),
               "library_sha256":row["library_sha256"],"voice_state_bytes":row["state_bytes"],"source_sha":source}
             json_file(dest/"manifest.json",manifest)
-            name_record=ROOT/"archive/instruments"/g.name
             shutil.copyfile(name_record,dest/"lineage.json")
             record=json.loads(name_record.read_text(encoding="utf-8"))
-            lib.with_suffix(".txt").write_text(record["name"]+"\n",encoding="utf-8")
+            discovered_specimen=g not in original
+            display=record["name"]+(" ["+stem[4:10]+"]" if discovered_specimen else "")
+            lib.with_suffix(".txt").write_text(display+"\n",encoding="utf-8")
+            if discovered_specimen:
+                row["heldout_waveforms"]=verify_at_rate(args.cc,dest,g,rate)
             report["rows"].append(row)
-            print(rate,g.stem,contract,flush=True)
+            print(rate,stem,contract,flush=True)
     # Optional native Windows studio. GUI/device playback is not qualified by
     # headless extraction; --self-test executes all bank DLLs without a device.
     studio=HERE/"studio_win.c"
@@ -194,9 +207,9 @@ def build(args):
             witness=json.loads(command([sys.executable,extracted/"qualify.py","--smoke",lib],cwd=cwd))
             assert witness["smoke"]=="PASS";count+=1
         if (extracted/"ECOsound-Studio.exe").exists():
-            command([extracted/"ECOsound-Studio.exe","--self-test"],cwd=cwd)
+            command([extracted/"ECOsound-Studio.exe","--self-test-expanded" if args.discovery_dir else "--self-test"],cwd=cwd)
             report["studio_extracted_self_test"]="PASS"
-    assert count==16
+    assert count==count_expected
     report.update({"extracted_native_executions":count,"zip_sha256":sha(package),"verified_files":len(checks)})
     json_file(out/"qualification.json",report)
     shutil.rmtree(bundle)
@@ -206,6 +219,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path);p.add_argument("--cc",default="gcc")
     p.add_argument("--source-sha");p.add_argument("--sanitize",action="store_true")
+    p.add_argument("--discovery-dir",type=Path,help="verified 24-instrument discovery output; expands the bank to 32")
     p.add_argument("--smoke",type=Path);p.add_argument("--probe",type=Path);p.add_argument("--wav",type=Path)
     a=p.parse_args()
     if a.smoke:print(json.dumps(Native(a.smoke).smoke()))

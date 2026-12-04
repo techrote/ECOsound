@@ -27,3 +27,12 @@ presets persistence or independent background evolution UI yet.
 For a direct native C/C++ consumer, copy runtime.c and runtime.h together with
 one generated instrument.c; see README.md. The supplied DLLs implement the
 versioned er_* ABI, and the mono compiler ABI remains unchanged.
+
+The expanded bank is produced by replaying `native_runtime.discover` and
+running `native_runtime.qualify --discovery-dir dist/discovery --out dist/expanded-runtime`.
+The original eight and the 24 selected descendants are retained. The expanded
+headless `--self-test-expanded` requires and exercises all 64 DLLs, 32 at each
+sample rate. Newly discovered names include a short genome suffix to disambiguate
+duplicates. The expanded package contains the discovery report and independent
+held-out waveform receipts at both sample rates. Actual MIDI/audio/GUI use still
+requires physical Windows evaluation.
