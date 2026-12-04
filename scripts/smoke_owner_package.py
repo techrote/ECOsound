@@ -29,9 +29,15 @@ def digest(path):
 
 def invocation(root, args):
     if os.name == "nt":
-        command = "call " + subprocess.list2cmdline([str(root / "Start-ECOSOUND.cmd"), *map(str, args)])
-        return [os.environ.get("COMSPEC", str(Path(os.environ["SystemRoot"]) / "System32/cmd.exe")),
-                "/d", "/s", "/c", command]
+        # cmd.exe does not parse the CRT-style escaping used for a list of
+        # subprocess arguments. Supply one raw command line with the required
+        # outer quote pair for /s /c; no CALL or second expansion is needed.
+        # All arguments here are controlled by this smoke harness.
+        comspec = os.environ.get("COMSPEC", str(Path(os.environ["SystemRoot"]) / "System32/cmd.exe"))
+        words = [str(root / "Start-ECOSOUND.cmd"), *map(str, args)]
+        if any(any(c in word for c in '"%\r\n') for word in words):
+            raise ValueError("Unsupported metacharacter in controlled launcher smoke argument")
+        return '"' + comspec + '" /d /v:off /s /c "' + " ".join('"' + word + '"' for word in words) + '"'
     return ["/bin/sh", str(root / "start-ecosound.sh"), *map(str, args)]
 
 
