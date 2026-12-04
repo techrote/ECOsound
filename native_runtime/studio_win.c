@@ -114,9 +114,9 @@ static unsigned scan(unsigned rate){
     }while(n<MAX_BANK&&FindNextFileW(h,&data));
     FindClose(h);return n;
 }
-static int self_test(void){
+static int self_test(unsigned expected){
     for(unsigned k=0;k<2;k++){
-        unsigned rate=k?48000:44100,n=scan(rate);if(n!=8)return 2;
+        unsigned rate=k?48000:44100,n=scan(rate);if(n!=expected)return 2;
         for(unsigned i=0;i<n;i++){
             API a;float out[BLOCK*2];
             if(!load_api(bank[i].dll,&a,rate))return 3;
@@ -339,7 +339,8 @@ int WINAPI WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR cmd,int show){
     (void)prev;(void)cmd;
     DWORD n=GetModuleFileNameW(NULL,root,PATH_CAP);if(!n||n>=PATH_CAP)return 1;
     wchar_t *slash=wcsrchr(root,L'\\');if(!slash)return 1;*slash=0;
-    if(wcsstr(GetCommandLineW(),L"--self-test"))return self_test();
+    if(wcsstr(GetCommandLineW(),L"--self-test-expanded"))return self_test(32);
+    if(wcsstr(GetCommandLineW(),L"--self-test"))return self_test(8);
     bank_count=scan(RATE);if(!bank_count){MessageBoxW(NULL,L"Extract the complete native runtime ZIP.",L"ECOsound",MB_ICONERROR);return 1;}
     INITCOMMONCONTROLSEX ic={sizeof ic,ICC_BAR_CLASSES};InitCommonControlsEx(&ic);
     WNDCLASSW c={0};c.lpfnWndProc=proc;c.hInstance=inst;c.lpszClassName=L"ECOsoundStudioV1";
