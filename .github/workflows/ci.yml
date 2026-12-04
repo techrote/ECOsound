@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ecosound-${{ github.workflow }}-${{ github.ref }}
@@ -70,8 +71,52 @@ jobs:
           retention-days: 30
           compression-level: 0
 
+  canonical-discovery:
+    name: Canonical Linux discovery replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ECOSOUND_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact candidate source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.ECOSOUND_SOURCE_SHA }}
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements-qualified.txt
+      - name: Install the qualified numerical environment
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-qualified.txt
+          python -m pip install --no-deps .
+      - name: Replay the canonical discovery
+        run: python -m native_runtime.discover --out dist/discovery --budget 256 --seed 20261204
+      - name: Validate the canonical roster
+        run: python -c "from native_runtime.population import load_population; assert len(load_population('dist/discovery')[0])==24"
+      - name: Publish canonical discovery with full lineage
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ECOsound-canonical-discovery-${{ env.ECOSOUND_SOURCE_SHA }}
+          path: dist/discovery/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
   expanded-population:
     name: Expanded 32-instrument bank / ${{ matrix.os }}
+    needs: canonical-discovery
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -103,20 +148,31 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: -r requirements-qualified.txt
           python -m pip install --no-deps .
-      - name: Replay the matched discovery and held-out admission campaign
-        run: python -m native_runtime.discover --out dist/discovery --budget 256 --seed 20261204
+      - name: Recover the exact canonical discovery from this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ECOsound-canonical-discovery-$ECOSOUND_SOURCE_SHA" --dir dist/discovery
+      - name: Reproduce the platform-local Windows campaign separately
+        if: runner.os == 'Windows'
+        run: |
+          python -m native_runtime.discover --out dist/windows-replay --budget 256 --seed 20261204
+          python -m native_runtime.compare_replay dist/discovery/report.json dist/windows-replay/report.json dist/cross-platform-discovery.json
       - name: Build and qualify the expanded native bank
         run: python -m native_runtime.qualify --out dist/expanded-runtime --discovery-dir dist/discovery --source-sha "$ECOSOUND_SOURCE_SHA"
       - name: Enforce the expanded package cardinality
         run: python -c "import json,os; r=json.load(open('dist/expanded-runtime/qualification.json',encoding='utf-8')); assert r['source_sha']==os.environ['ECOSOUND_SOURCE_SHA']; assert r['instrument_count']==32 and r['discovered_count']==24 and len(r['rows'])==r['extracted_native_executions']==64; assert sum(len(x['heldout_waveforms']) for x in r['rows'] if 'heldout_waveforms' in x)==192; assert sum(len(x['timings']) for x in r['rows'])==1024; assert os.name!='nt' or r['studio_extracted_self_test']=='PASS'"
-      - name: Preserve all discovery, rejection and package evidence
+      - name: Qualify independent 2x and 4x native oversampling exports
+        run: python -m native_compiler.qualify_oversample --discovery-dir dist/discovery --out dist/oversampling
+      - name: Preserve all expanded and adverse evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ECOsound-expanded-${{ matrix.os }}-${{ env.ECOSOUND_SOURCE_SHA }}
           path: |
-            dist/discovery/
             dist/expanded-runtime/
+            dist/oversampling/
+            dist/windows-replay/
+            dist/cross-platform-discovery.json
           if-no-files-found: warn
           retention-days: 30
           compression-level: 0
